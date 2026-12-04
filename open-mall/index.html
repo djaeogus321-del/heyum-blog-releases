@@ -681,7 +681,7 @@ const PRODUCTS = [
   {
     id: 'table',
     name: '미용실 티테이블 (공구 특가)',
-    desc: '8차 공구 스펙 기준. 쓰지 않을 땐 접어서 세워 두는 원목 티테이블.',
+    desc: '8차 공구 스펙 기준. 매장·거실 어디에나 놓기 좋은 원목 티테이블.',
     price: 25000,
     type: 'physical',
     ship: 3000,
@@ -751,28 +751,29 @@ function matSvg(opt){
   </svg>`;
 }
 function tableSvg(c){
+  const A = [62, 152], B = [236, 112], C = [344, 150], D = [170, 192];   // 두연체 폴리건 괴지점
+  const lerp = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+  const legL = lerp(A, D, 0.24);
+  const legR = lerp(C, D, 0.24);
   let grain = '';
-  for (let i = 0; i < 5; i++) {
-    const t = i / 4;
-    const x1 = 84 + t * 170, y1 = 148 + t * 1;
-    const x2 = 188 + t * 150, y2 = 176 + t * 1;
-    grain += `<path d="M${x1} ${y1 - 2 + t * 2} Q ${(x1 + x2) / 2} ${y1 - 10 + t * 3}, ${x2} ${y2 - 6 + t * 2}" stroke="${c.grain}" stroke-width="1.6" fill="none" opacity=".55"/>`;
+  for (let i = 1; i <= 4; i++) {
+    const t = i / 5;
+    const s = lerp(A, B, t), e = lerp(D, C, t);
+    grain += `<path d="M${s[0].toFixed(1)} ${s[1].toFixed(1)} Q ${((s[0] + e[0]) / 2).toFixed(1)} ${((s[1] + e[1]) / 2 - 5).toFixed(1)} ${e[0].toFixed(1)} ${e[1].toFixed(1)}" stroke="${c.grain}" stroke-width="1.4" fill="none" opacity=".45"/>`;
   }
-  return `<svg viewBox="0 0 400 300" role="img" aria-label="접이식 티테이블">
+  return `<svg viewBox="0 0 400 300" role="img" aria-label="티테이블">
     <rect width="400" height="300" fill="#f4f2ec"/>
-    <rect x="0" y="222" width="400" height="78" fill="#ece7de"/>
-    <ellipse cx="204" cy="238" rx="140" ry="19" fill="#000" opacity=".07"/>
+    <ellipse cx="204" cy="252" rx="138" ry="15" fill="#000" opacity=".06"/>
     <g stroke="${c.side}" stroke-width="7" stroke-linecap="round">
-      <line x1="106" y1="185" x2="97" y2="232"/>
-      <line x1="300" y1="181" x2="309" y2="226"/>
-      <line x1="154" y1="203" x2="149" y2="242"/>
-      <line x1="258" y1="199" x2="263" y2="236"/>
+      <line x1="${legL[0].toFixed(1)}" y1="${legL[1].toFixed(1)}" x2="${(legL[0] - 6).toFixed(1)}" y2="233"/>
+      <line x1="${legR[0].toFixed(1)}" y1="${legR[1].toFixed(1)}" x2="${(legR[0] + 8).toFixed(1)}" y2="231"/>
+      <line x1="170" y1="196" x2="171" y2="248"/>
     </g>
     <polygon points="62,152 236,112 344,150 170,192" fill="${c.side}"/>
     <polygon points="62,140 236,100 344,138 170,180" fill="${c.top}"/>
     <g>${grain}</g>
-    <path d="M62 140 L236 100 L344 138" stroke="#fff" stroke-width="2.4" opacity=".28" fill="none"/>
-    <path d="M236 100 L170 180" stroke="#000" stroke-width="1.2" opacity=".12" fill="none"/>
+    <path d="M62 140 L236 100 L344 138" stroke="#fff" stroke-width="2.2" opacity=".3" fill="none" stroke-linecap="round"/>
+    <path d="M200 106 L212 186" stroke="#000" stroke-width="1.1" opacity=".10" stroke-dasharray="4 4"/>
   </svg>`;
 }
 function kitSvg(){
