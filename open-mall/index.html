@@ -416,7 +416,7 @@
     <div class="sec-hd"><h3>오늘의 상품</h3><span>예시 상품 3종</span></div>
     <section class="plist" id="productList" aria-label="상품 목록"></section>
 
-    <div class="sec-hd"><h3>주문 방법</h3><span>3단계</span></div>
+    <div class="sec-hd"><h3>주문 방법</h3><span>4단계</span></div>
     <section class="howto">
       <ol>
         <li>상품 옵션을 고르고 <b>담기</b>를 눌러 장바구니에 넣어 주세요.</li>
@@ -581,7 +581,7 @@
 
       <div class="guide">
         <h4>입금 전 확인해 주세요</h4>
-        <p>· 입금자명 <b id="dDepName">받는 분 성함</b> 과 같은 이름으로 입금해 주세요.</p>
+        <p>· 입금자명(<b id="dDepName">받는 분 성함</b>)과 같은 이름으로 입금해 주세요.</p>
         <p id="dOverseasNote" hidden>· 테이블 매트는 해외배송으로 <b>평일 7~10일</b> 걸립니다.</p>
         <p>· 주문 후 <b>24시간</b> 안에 입금되지 않으면 자동 취소될 수 있습니다.</p>
         <p>· 주문번호를 꼭 보관해 주세요. 상단 <b>주문조회</b>에서 다시 확인할 수 있습니다.</p>
@@ -1042,7 +1042,7 @@ function renderCartUI() {
   }
 
   const b = cartBreakdown();
-  const leftNote = (b.hasPhysical && b.shipping > 0)
+  const leftNote = (b.hasPhysical && b.shipping > 0 && CONFIG.shipping.freeOver && b.leftForFree > 0)
     ? `<p class="hintline" style="text-align:right;margin-top:6px">${wonTxt(b.leftForFree)} 더 담으면 무료배송</p>` : '';
   $('#cartSum').innerHTML = `
     <div class="sumrow"><span>상품 합계</span><span>${wonTxt(b.itemsTotal)}</span></div>
