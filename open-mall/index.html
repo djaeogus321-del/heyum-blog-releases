@@ -127,6 +127,7 @@
   }
   .pthumb{position:relative;background:#f5f3ee}
   .pthumb svg{width:100%;height:auto}
+  .pthumb .pimg{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
   .ptags{position:absolute;left:10px;top:10px;display:flex;gap:5px}
   .ptag{
     font-size:10.5px;font-weight:800;letter-spacing:-.2px;
@@ -148,6 +149,13 @@
   }
   .opt .sw{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.12);flex:0 0 auto}
   .opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-d)}
+  .optsel{
+    width:100%;border:1px solid var(--line-2);border-radius:10px;background:#fff;
+    padding:11px 34px 11px 12px;font-size:14px;font-weight:600;color:var(--ink);
+    appearance:none;-webkit-appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237c828a' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 12px center;background-size:15px;
+  }
   .prow{display:flex;align-items:flex-end;gap:10px;margin-top:13px}
   .price{font-size:19px;font-weight:800;letter-spacing:-.7px;flex:1}
   .price .won{font-size:13px;font-weight:700;margin-left:1px}
@@ -229,6 +237,7 @@
   .crow:last-child{border-bottom:0}
   .cthumb{width:66px;height:66px;border-radius:11px;overflow:hidden;background:#f4f2ee;flex:0 0 auto;border:1px solid var(--line)}
   .cthumb svg{width:100%;height:100%}
+  .cthumb img{width:100%;height:100%;object-fit:cover}
   .cinfo{flex:1;min-width:0}
   .cinfo .nm{font-size:13px;font-weight:700;letter-spacing:-.35px;line-height:1.35}
   .cinfo .op{font-size:11.5px;color:var(--muted);margin-top:2px}
@@ -399,9 +408,9 @@
     </section>
 
     <div class="strip">
-      <div class="row"><span class="dot">·</span><span><b>5만원 이상</b> 구매 시 무료배송 (미만 시 3,000원)</span></div>
-      <div class="row"><span class="dot">·</span><span>디지털 상품만 주문하면 배송비 <b>0원</b></span></div>
-      <div class="row"><span class="dot">·</span><span>입금 확인 후 순차 발송 · 평일 기준 1~3일</span></div>
+      <div class="row"><span class="dot">·</span><span>배송비 <b>3,000원</b> · 디지털 상품은 <b>0원</b></span></div>
+      <div class="row"><span class="dot">·</span><span>원형 테이블 매트는 <b>해외배송</b> · 평일 7~10일</span></div>
+      <div class="row"><span class="dot">·</span><span>매트 주문 시 <b>개인통관고유부호</b>가 필요해요</span></div>
     </div>
 
     <div class="sec-hd"><h3>오늘의 상품</h3><span>예시 상품 3종</span></div>
@@ -413,6 +422,7 @@
         <li>상품 옵션을 고르고 <b>담기</b>를 눌러 장바구니에 넣어 주세요.</li>
         <li>장바구니에서 수량을 확인하고 <b>비회원 주문서</b>를 작성해 주세요.</li>
         <li>주문 완료 화면의 <b>계좌번호·입금액</b>을 복사해 이체하면 끝! 입금자명은 주문서에 적은 이름과 같아야 합니다.</li>
+        <li>테이블 매트는 해외배송 상품이라 <b>개인통관고유부호</b>와 해외배송 동의가 필요합니다.</li>
       </ol>
     </section>
 
@@ -451,7 +461,7 @@
           <p class="err" id="ePhone" hidden></p>
         </div>
         <div class="field" id="emailField" hidden>
-          <label class="fl" for="fEmail">이메일 <span class="opt-t">(디지털 상품 전달용 · 필수)</span></label>
+          <label class="fl" for="fEmail">이메일 <span class="opt-t">(전용 링크·파일을 받을 곳 · 필수)</span></label>
           <input type="email" id="fEmail" name="email" autocomplete="email" inputmode="email" placeholder="name@example.com">
           <p class="err" id="eEmail" hidden></p>
         </div>
@@ -463,6 +473,21 @@
         <div class="field" id="addrSkipNote" hidden>
           <p class="fhint" style="margin-top:0">디지털 상품만 주문하셔서 <b>배송 주소는 받지 않습니다.</b> 상품은 입금 확인 후 이메일로 보내드려요.</p>
         </div>
+      </section>
+
+      <section class="card" id="customsCard" hidden>
+        <h3>해외배송 · 통관 정보 <span class="req">필수</span></h3>
+        <div class="field">
+          <label class="fl" for="fCustoms">개인통관고유부호</label>
+          <input type="text" id="fCustoms" maxlength="13" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="P000000000000">
+          <p class="err" id="eCustoms" hidden></p>
+          <p class="fhint">P로 시작하는 13자리입니다. 모르면 관세청 유니패스(unipass.customs.go.kr)에서 바로 발급할 수 있어요.</p>
+        </div>
+        <label class="check" style="margin-top:14px">
+          <input type="checkbox" id="fOverseas">
+          <span><b>[필수]</b> 테이블 매트는 해외배송 상품으로 <b>평일 기준 7~10일</b>이 걸린다는 안내를 확인했습니다.</span>
+        </label>
+        <p class="err" id="eOverseas" hidden></p>
       </section>
 
       <section class="card">
@@ -557,6 +582,7 @@
       <div class="guide">
         <h4>입금 전 확인해 주세요</h4>
         <p>· 입금자명 <b id="dDepName">받는 분 성함</b> 과 같은 이름으로 입금해 주세요.</p>
+        <p id="dOverseasNote" hidden>· 테이블 매트는 해외배송으로 <b>평일 7~10일</b> 걸립니다.</p>
         <p>· 주문 후 <b>24시간</b> 안에 입금되지 않으면 자동 취소될 수 있습니다.</p>
         <p>· 주문번호를 꼭 보관해 주세요. 상단 <b>주문조회</b>에서 다시 확인할 수 있습니다.</p>
         <p id="dSheetState" class="savenote" style="margin-top:8px"></p>
@@ -644,7 +670,8 @@ const CONFIG = {
     isTest: true
   },
 
-  shipping: { fee: 3000, freeOver: 50000 },
+  // 배송비: 실제 상품 기준 상품당 3,000원(합산 1회). '5만원 이상 무료' 정책을 쓰려면 freeOver: 50000
+  shipping: { fee: 3000, freeOver: 0 },
   orderPrefix: 'HM',
   storeName: '헤엄 오픈마켓'
 };
@@ -652,73 +679,75 @@ const CONFIG = {
 /* ---------------- 상품 데이터 (여기만 고치면 상품이 바뀝니다) ---------------- */
 const PRODUCTS = [
   {
-    id: 'rug-round',
-    name: '초대형 원형 테이블 매트 / 러그',
-    desc: '거실 테이블 아래 한 장이면 분위기가 바뀌는 대형 원형 매트. 먼지 덜 타는 짧은 파일.',
-    price: 45000,
+    id: 'table',
+    name: '미용실 티테이블 (공구 특가)',
+    desc: '8차 공구 스펙 기준. 쓰지 않을 땐 접어서 세워 두는 원목 티테이블.',
+    price: 25000,
     type: 'physical',
-    freeShip: true,
-    tags: [{ text: '무료배송', cls: 'free' }],
+    ship: 3000,
+    image: '',   // 예: 'images/table.jpg' — 사진을 넣으면 일러스트 대신 표시됩니다
+    tags: [{ text: '공구 특가', cls: 'free' }],
     options: [
-      { id: 'ivory', label: '아이보리', swatch: '#e9dfcc' },
-      { id: 'charcoal', label: '차콜', swatch: '#4b4c52' }
+      { id: 'basic', label: '기본 구성' }
     ],
-    thumb: (opt) => rugSvg(opt === 'charcoal'
-      ? { main: '#55565d', ring: '#3c3d43', fringe: '#6a6b72' }
-      : { main: '#ece2cf', ring: '#d9c9ab', fringe: '#dccfb7' })
+    thumb: () => tableSvg({ top: '#c9a273', side: '#a17c4e', grain: '#b58e5f' })
   },
   {
-    id: 'table-fold',
-    name: '미니멀 접이식 티테이블',
-    desc: '쓰지 않을 땐 접어서 세워 두는 원목 티테이블. 1인 가구·원룸에 딱 맞는 사이즈.',
-    price: 38000,
+    id: 'mat-round',
+    name: '유니크 원형 테이블 매트 (테이블패드)',
+    desc: '방수·방오 원단, 두께 3mm, 최대 80°C까지 견디는 원형 테이블패드. 9가지 사이즈.',
+    price: 18000,
     type: 'physical',
-    freeShip: false,
-    tags: [{ text: '접이식', cls: '' }],
+    ship: 3000,
+    customs: true,          // 개인통관고유부호·해외배송 동의가 필요한 상품
+    overseas: '평일 7~10일',
+    image: '',   // 예: 'images/mat.jpg'
+    tags: [{ text: '해외배송', cls: '' }, { text: '9가지 사이즈', cls: '' }],
     options: [
-      { id: 'natural', label: '내추럴 우드', swatch: '#c9a273' },
-      { id: 'walnut', label: '월넛', swatch: '#7b5138' }
+      { id: '60', label: '60cm', price: 18000 },
+      { id: '70', label: '70cm', price: 19000 },
+      { id: '80', label: '80cm', price: 20000 },
+      { id: '100', label: '100cm', price: 24000 },
+      { id: '110', label: '110cm', price: 26000 },
+      { id: '120', label: '120cm', price: 28000 },
+      { id: '130', label: '130cm', price: 30000 },
+      { id: '140', label: '140cm', price: 32000 },
+      { id: '160', label: '160cm', price: 38000 }
     ],
-    thumb: (opt) => tableSvg(opt === 'walnut'
-      ? { top: '#7b5138', side: '#5b3a27', grain: '#6a442d' }
-      : { top: '#c9a273', side: '#a17c4e', grain: '#b58e5f' })
+    thumb: (opt) => matSvg(opt)
   },
   {
     id: 'salon-kit',
-    name: '미용실 원장님 실무 올인원 디지털 키트',
-    desc: '시술 동의서·매출 정산 엑셀 7시트·CS 문구 77종·통합 PDF. 원장님 손해를 막는 실무 양식 모음.',
+    name: '헤엄 살롱 운영 풀 키트 (디지털 전자책)',
+    desc: '통합 PDF + 실전 엑셀 7시트 + CS·노쇼 문구 77종 + 살롱 운영 플레이북 전용 웹 플립북.',
     price: 19900,
     type: 'digital',
-    freeShip: true,
-    tags: [{ text: '디지털', cls: 'digital' }, { text: 'PDF+엑셀', cls: '' }],
+    ship: 0,
+    image: '',   // 예: 'images/kit.jpg'
+    tags: [{ text: '디지털', cls: 'digital' }, { text: '배송비 0원', cls: '' }],
     options: [
-      { id: 'full', label: 'PDF + 엑셀 세트' }
+      { id: 'full', label: '풀 키트' }
     ],
     thumb: () => kitSvg()
   }
 ];
 
 /* ---------------- SVG 썸네일 ---------------- */
-function rugSvg(c){
-  const cx = 200, cy = 172, rx = 152, ry = 82;
-  let fringe = '';
-  for (let i = 0; i < 84; i++) {
-    const a = (i / 84) * Math.PI * 2;
-    const x1 = cx + Math.cos(a) * (rx + 1), y1 = cy + Math.sin(a) * (ry + 1);
-    const x2 = cx + Math.cos(a) * (rx + 10), y2 = cy + Math.sin(a) * (ry + 10);
-    fringe += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
-  }
+function matSvg(opt){
+  const size = Number(opt) || 80;
+  const r = 76 + ((size - 60) / 100) * 30;   // 60cm → 76, 160cm → 106
   return `<svg viewBox="0 0 400 300" role="img" aria-label="원형 테이블 매트">
-    <rect width="400" height="300" fill="#f5f2ec"/>
-    <rect x="0" y="228" width="400" height="72" fill="#eee9e1"/>
-    <ellipse cx="200" cy="236" rx="150" ry="22" fill="#000" opacity=".07"/>
-    <g stroke="${c.fringe}" stroke-width="2" stroke-linecap="round" opacity=".9">${fringe}</g>
-    <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${c.main}"/>
-    <ellipse cx="${cx}" cy="${cy}" rx="${rx - 6}" ry="${ry - 4}" fill="none" stroke="${c.ring}" stroke-width="2" opacity=".6"/>
-    <ellipse cx="${cx}" cy="${cy}" rx="118" ry="62" fill="none" stroke="${c.ring}" stroke-width="7" opacity=".45"/>
-    <ellipse cx="${cx}" cy="${cy}" rx="84" ry="43" fill="none" stroke="${c.ring}" stroke-width="4" opacity=".4"/>
-    <ellipse cx="${cx}" cy="${cy}" rx="46" ry="23" fill="${c.ring}" opacity=".33"/>
-    <path d="M74 150 Q200 96 326 150" stroke="#fff" stroke-width="2" opacity=".18" fill="none"/>
+    <rect width="400" height="300" fill="#f4f1ea"/>
+    <ellipse cx="200" cy="248" rx="${(r + 14).toFixed(1)}" ry="17" fill="#000" opacity=".07"/>
+    <circle cx="200" cy="150" r="${r.toFixed(1)}" fill="#fbf8f1" stroke="#e6ddcc" stroke-width="2"/>
+    <circle cx="200" cy="150" r="${(r - 7).toFixed(1)}" fill="none" stroke="#efe7d8" stroke-width="1.5"/>
+    <circle cx="200" cy="150" r="${(r - 24).toFixed(1)}" fill="none" stroke="#ebe2d2" stroke-width="1.4" stroke-dasharray="3 6"/>
+    <g fill="#d7e5dd">
+      <path d="M150 116c6.5 9.5 9.5 14.5 9.5 18.6a9.5 9.5 0 0 1-19 0c0-4.1 3-9.1 9.5-18.6z"/>
+      <path d="M248 130c5 7.2 7.2 11 7.2 14.1a7.2 7.2 0 0 1-14.4 0c0-3.1 2.2-6.9 7.2-14.1z"/>
+      <path d="M196 180c4 5.8 5.8 8.8 5.8 11.3a5.8 5.8 0 0 1-11.6 0c0-2.5 1.8-5.5 5.8-11.3z"/>
+    </g>
+    <ellipse cx="200" cy="150" rx="${(r * 0.55).toFixed(1)}" ry="${(r * 0.55).toFixed(1)}" fill="none" stroke="#efe7d8" stroke-width="1"/>
   </svg>`;
 }
 function tableSvg(c){
@@ -846,50 +875,73 @@ const optLabel = (pid, oid) => {
   const p = P(pid); const o = p && p.options.find(x => x.id === oid);
   return o ? o.label : '';
 };
-const lineTotal = (it) => P(it.pid).price * it.qty;
+const priceOf = (p, oid) => {
+  const o = p.options.find(x => x.id === oid);
+  return (o && typeof o.price === 'number') ? o.price : p.price;
+};
+const lineTotal = (it) => priceOf(P(it.pid), it.opt) * it.qty;
 const cartCount = () => cart.reduce((s, it) => s + it.qty, 0);
 const cartItemsTotal = () => cart.reduce((s, it) => s + lineTotal(it), 0);
 
 function cartBreakdown() {
   const itemsTotal = cartItemsTotal();
   const physical = cart.filter(it => P(it.pid).type === 'physical');
-  const hasDigital = cart.some(it => P(it.pid).type === 'digital');
   const physicalTotal = physical.reduce((s, it) => s + lineTotal(it), 0);
+  const hasDigital = cart.some(it => P(it.pid).type === 'digital');
+  const hasCustoms = physical.some(it => P(it.pid).customs);
   let shipping = 0;
   if (physical.length) {
-    const allFree = physical.every(it => P(it.pid).freeShip);
-    shipping = (physicalTotal >= CONFIG.shipping.freeOver || allFree) ? 0 : CONFIG.shipping.fee;
+    shipping = Math.max.apply(null, physical.map(it => {
+      const p = P(it.pid);
+      return (typeof p.ship === 'number') ? p.ship : CONFIG.shipping.fee;
+    }));
+    if (CONFIG.shipping.freeOver && physicalTotal >= CONFIG.shipping.freeOver) shipping = 0;
   }
   const total = itemsTotal + shipping;
-  const leftForFree = Math.max(0, CONFIG.shipping.freeOver - physicalTotal);
-  return { itemsTotal, shipping, total, physicalTotal, hasPhysical: physical.length > 0, hasDigital, leftForFree, free: shipping === 0 };
+  const leftForFree = CONFIG.shipping.freeOver ? Math.max(0, CONFIG.shipping.freeOver - physicalTotal) : 0;
+  return { itemsTotal, shipping, total, physicalTotal, hasPhysical: physical.length > 0, hasDigital, hasCustoms, leftForFree, free: shipping === 0 };
 }
 function saveCart() { store(K_CART, cart); renderCartUI(); }
 
 /* ---------------- 상품 렌더 ---------------- */
+function thumbHtml(p, optId) {
+  const o = p.options.find(x => x.id === optId) || {};
+  const src = o.image || p.image;
+  if (src) return `<img class="pimg" src="${src}" alt="${p.name}">`;
+  return p.thumb(optId);
+}
+
 function renderProducts() {
   const wrap = $('#productList');
   wrap.innerHTML = PRODUCTS.map(p => {
     const sel = selected[p.id] || p.options[0].id;
     const tags = (p.tags || []).map(t => `<span class="ptag ${t.cls}">${t.text}</span>`).join('');
-    const opts = p.options.map(o => `
-      <button class="opt" type="button" data-pid="${p.id}" data-opt="${o.id}" aria-pressed="${o.id === sel}">
-        ${o.swatch ? `<span class="sw" style="background:${o.swatch}"></span>` : ''}${o.label}
-      </button>`).join('');
-    const shipNote = p.type === 'digital' ? '배송비 없음 · 이메일 전달' : (p.freeShip ? '무료배송' : `배송비 ${wonTxt(CONFIG.shipping.fee)} (5만원 이상 무료)`);
+    const useSelect = p.options.length > 5;
+    const optHtml = useSelect
+      ? `<select class="optsel" data-sel="${p.id}" aria-label="${p.name} 옵션">
+           ${p.options.map(o => `<option value="${o.id}" ${o.id === sel ? 'selected' : ''}>${o.label} · ${wonTxt(priceOf(p, o.id))}</option>`).join('')}
+         </select>`
+      : `<div class="opts">${p.options.map(o => `
+           <button class="opt" type="button" data-pid="${p.id}" data-opt="${o.id}" aria-pressed="${o.id === sel}">
+             ${o.swatch ? `<span class="sw" style="background:${o.swatch}"></span>` : ''}${o.label}${typeof o.price === 'number' ? ` · ${wonTxt(o.price)}` : ''}
+           </button>`).join('')}</div>`;
+    const shipFee = (typeof p.ship === 'number') ? p.ship : CONFIG.shipping.fee;
+    const shipNote = p.type === 'digital'
+      ? '배송비 0원 · 이메일로 전달'
+      : `배송비 ${wonTxt(shipFee)}${p.overseas ? ` · 해외배송 ${p.overseas}` : ''}`;
     return `
       <article class="pcard">
         <div class="pthumb">
           <div class="ptags">${tags}</div>
-          <div data-thumb="${p.id}">${p.thumb(sel)}</div>
+          <div data-thumb="${p.id}">${thumbHtml(p, sel)}</div>
         </div>
         <div class="pbody">
           <h4 class="pname">${p.name}</h4>
           <p class="pdesc">${p.desc}</p>
-          <p class="optlabel">옵션</p>
-          <div class="opts">${opts}</div>
+          <p class="optlabel">옵션${useSelect ? ' <span style="font-weight:500">(사이즈별 금액 다름)</span>' : ''}</p>
+          ${optHtml}
           <div class="prow">
-            <div class="price">${won(p.price)}<span class="won">원</span><small>${shipNote}</small></div>
+            <div class="price"><span data-price="${p.id}">${won(priceOf(p, sel))}</span><span class="won">원</span><small>${shipNote}</small></div>
             <button class="add" type="button" data-add="${p.id}">담기</button>
           </div>
         </div>
@@ -898,21 +950,28 @@ function renderProducts() {
 
   wrap.onclick = (e) => {
     const ob = e.target.closest('.opt');
-    if (ob) {
-      const pid = ob.dataset.pid, oid = ob.dataset.opt;
-      selected[pid] = oid;
-      $$(`.opt[data-pid="${pid}"]`, wrap).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.opt === oid)));
-      const holder = wrap.querySelector(`[data-thumb="${pid}"]`);
-      if (holder) holder.innerHTML = P(pid).thumb(oid);
-      return;
-    }
+    if (ob) { selectOption(ob.dataset.pid, ob.dataset.opt); return; }
     const ab = e.target.closest('[data-add]');
     if (ab) addToCart(ab.dataset.add);
   };
+  wrap.onchange = (e) => {
+    const s = e.target.closest('.optsel');
+    if (s) selectOption(s.dataset.sel, s.value);
+  };
 }
 
-function renderThumb(pid, opt, cls) {
-  return `<div class="${cls}">${P(pid).thumb(opt)}</div>`;
+function selectOption(pid, oid) {
+  const p = P(pid);
+  if (!p) return;
+  selected[pid] = oid;
+  const wrap = $('#productList');
+  $$(`.opt[data-pid="${pid}"]`, wrap).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.opt === oid)));
+  const selEl = wrap.querySelector(`.optsel[data-sel="${pid}"]`);
+  if (selEl) selEl.value = oid;
+  const priceEl = wrap.querySelector(`[data-price="${pid}"]`);
+  if (priceEl) priceEl.textContent = won(priceOf(p, oid));
+  const holder = wrap.querySelector(`[data-thumb="${pid}"]`);
+  if (holder) holder.innerHTML = thumbHtml(p, oid);
 }
 
 /* ---------------- 장바구니 ---------------- */
@@ -964,7 +1023,7 @@ function renderCartUI() {
     body.innerHTML = cart.map(it => {
       const p = P(it.pid);
       return `<div class="crow">
-        <div class="cthumb">${p.thumb(it.opt)}</div>
+        <div class="cthumb">${thumbHtml(p, it.opt)}</div>
         <div class="cinfo">
           <p class="nm">${p.name}</p>
           <p class="op">${optLabel(it.pid, it.opt)} · ${p.type === 'digital' ? '디지털' : '배송 상품'}</p>
@@ -989,7 +1048,8 @@ function renderCartUI() {
     <div class="sumrow"><span>상품 합계</span><span>${wonTxt(b.itemsTotal)}</span></div>
     <div class="sumrow"><span>배송비</span><span>${b.shipping === 0 ? `<span class="free">무료</span>` : wonTxt(b.shipping)}</span></div>
     <div class="sumrow total"><span>입금 예정 금액</span><b>${wonTxt(b.total)}</b></div>
-    ${leftNote}`;
+    ${leftNote}
+    ${b.hasCustoms ? '<p class="hintline" style="margin-top:6px">· 테이블 매트 포함 — 주문서에 개인통관고유부호를 입력합니다.</p>' : ''}`;
   $('#btnCheckout').disabled = !cart.length;
 
   body.onclick = (e) => {
@@ -1053,6 +1113,7 @@ function renderForm() {
   $('#emailField').hidden = !b.hasDigital;
   $('#addrField').hidden = !b.hasPhysical;
   $('#addrSkipNote').hidden = b.hasPhysical;
+  $('#customsCard').hidden = !b.hasCustoms;
 
   if (!$('#fPhone').value) {
     const last = (store(K_ORDERS) || [])[0];
@@ -1105,6 +1166,15 @@ function validate() {
   if (b.hasPhysical) {
     if (addr.value.trim().length < 5) { ok = err('#eAddr', '배송 주소를 입력해 주세요') && ok; mark(addr, true); firstBad = firstBad || addr; }
     else { err('#eAddr', ''); mark(addr, false); }
+  }
+
+  if (b.hasCustoms) {
+    const cEl = $('#fCustoms');
+    const c = cEl.value.trim().toUpperCase();
+    if (!/^P\d{12}$/.test(c)) { ok = err('#eCustoms', '개인통관고유부호는 P로 시작하는 13자리입니다') && ok; mark(cEl, true); firstBad = firstBad || cEl; }
+    else { err('#eCustoms', ''); mark(cEl, false); }
+    if (!$('#fOverseas').checked) { ok = err('#eOverseas', '해외배송 안내(평일 7~10일)에 동의해 주세요') && ok; firstBad = firstBad || $('#fOverseas'); }
+    else err('#eOverseas', '');
   }
 
   if (!$('#fSameDep').checked) {
@@ -1171,9 +1241,12 @@ async function submitOrder(e) {
       number: cash === 'person' ? fmtPhone($('#fCashPhone').value) : (cash === 'biz' ? fmtBiz($('#fCashBiz').value) : '')
     },
     memo: $('#fMemo').value.trim(),
+    customsId: b.hasCustoms ? $('#fCustoms').value.trim().toUpperCase() : '',
+    overseasAgree: b.hasCustoms ? $('#fOverseas').checked : false,
     items: cart.map(it => ({
       pid: it.pid, name: P(it.pid).name, option: optLabel(it.pid, it.opt),
-      optionId: it.opt, qty: it.qty, price: P(it.pid).price, type: P(it.pid).type,
+      optionId: it.opt, qty: it.qty, price: priceOf(P(it.pid), it.opt), type: P(it.pid).type,
+      customs: !!P(it.pid).customs,
       lineTotal: lineTotal(it)
     })),
     itemsTotal: b.itemsTotal,
@@ -1236,6 +1309,7 @@ function renderDone(o) {
     $('#dPayNote').hidden = false;
   }
   $('#dDepName').textContent = o.depositor;
+  $('#dOverseasNote').hidden = !(o.items || []).some(i => i.customs);
   $('#dItems').innerHTML = o.items.map(it => `
     <div class="ditem">
       <span class="n">${it.name}<small>${it.option} · ${it.qty}개</small></span>
@@ -1255,8 +1329,10 @@ function renderDone(o) {
 }
 
 function resetFormUI() {
-  ['#eName', '#ePhone', '#eEmail', '#eAddr', '#eDep', '#eCashPhone', '#eCashBiz', '#eAgree'].forEach(id => err(id, ''));
+  ['#eName', '#ePhone', '#eEmail', '#eAddr', '#eDep', '#eCashPhone', '#eCashBiz', '#eAgree', '#eCustoms', '#eOverseas'].forEach(id => err(id, ''));
   $$('.field input').forEach(i => i.classList.remove('bad'));
+  $('#fCustoms').value = '';
+  $('#fOverseas').checked = false;
   $('#fSameDep').checked = true;
   $('#depField').hidden = true;
   $$('input[name="cash"]').forEach((r, i) => {
@@ -1354,6 +1430,12 @@ function bind() {
   $('#orderForm').addEventListener('submit', submitOrder);
 
   $('#fPhone').addEventListener('input', (e) => { e.target.value = fmtPhone(e.target.value); });
+  const customsEl = $('#fCustoms');
+  customsEl.addEventListener('input', (e) => {
+    e.target.value = e.target.value.toUpperCase().replace(/[^P0-9]/g, '').slice(0, 13);
+    if (e.target.value.trim()) { err('#eCustoms', ''); mark(e.target, false); }
+  });
+  $('#fOverseas').addEventListener('change', (e) => { if (e.target.checked) err('#eOverseas', ''); });
   $('#fCashPhone').addEventListener('input', (e) => { e.target.value = fmtPhone(e.target.value); });
   $('#fCashBiz').addEventListener('input', (e) => { e.target.value = fmtBiz(e.target.value); });
 

@@ -21,7 +21,7 @@ var SHEET_NAME = '주문';
 /** 머리글 순서 — 바꾸면 기존 시트와 어긋나니 처음 만들 때만 수정하세요 */
 var HEADERS = [
   '접수시각', '주문번호', '상태', '받는 분', '휴대폰', '배송주소', '이메일',
-  '입금자명', '현금영수증', '증빙번호', '배송메모',
+  '입금자명', '현금영수증', '증빙번호', '배송메모', '개인통관고유부호', '해외배송동의',
   '상품', '수량', '옵션', '상품금액', '배송비', '입금액'
 ];
 
@@ -67,6 +67,8 @@ function doPost(e) {
       cashLabel,
       (payload.cashReceipt && payload.cashReceipt.number) || '',
       payload.memo || '',
+      payload.customsId || '',
+      payload.overseasAgree ? '동의' : '',
       names,
       qtys,
       opts,
@@ -127,7 +129,8 @@ function getSheet_(ss) {
     sh.setFrozenRows(1);
     sh.setColumnWidth(1, 150);  // 접수시각
     sh.setColumnWidth(2, 150);  // 주문번호
-    sh.setColumnWidth(12, 260); // 상품
+    sh.setColumnWidth(12, 170); // 개인통관고유부호
+    sh.setColumnWidth(14, 260); // 상품
   }
   return sh;
 }
