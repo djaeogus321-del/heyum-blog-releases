@@ -545,7 +545,7 @@
       </section>
 
       <button class="primary" type="submit">주문 완료 · 입금 안내 보기</button>
-      <p class="formnote">주문 버튼을 누르면 결제가 아니라 <b>주문 접수</b>만 됩니다.<br>아래 안내되는 계좌로 직접 입금해 주세요.</p>
+      <p class="formnote">주문 버튼을 누르면 결제가 아니라 <b>주문 접수</b>만 됩니다. <br>아래 안내되는 계좌로 직접 입금해 주세요.</p>
     </form>
   </main>
 
@@ -592,7 +592,7 @@
         <button class="primary" type="button" id="btnGoLookup">주문조회에서 확인</button>
         <button class="ghostbtn" type="button" id="btnAgain">쇼핑 계속하기</button>
       </div>
-      <p class="savenote">이 브라우저에 주문 내역이 저장되었습니다.<br>브라우저 기록을 삭제하면 조회할 수 없으니 주문번호를 보관해 주세요.</p>
+      <p class="savenote">이 브라우저에 주문 내역이 저장되었습니다. <br>브라우저 기록을 삭제하면 조회할 수 없으니 주문번호를 보관해 주세요.</p>
     </div>
   </main>
 
@@ -1316,7 +1316,9 @@ function renderDone(o) {
     <div class="ditem">
       <span class="n">${it.name}<small>${it.option} · ${it.qty}개</small></span>
       <span class="p">${wonTxt(it.lineTotal)}</span>
-    </div>`).join('') + `
+    </div>`).join('')
+    + (o.shipping > 0 ? `<div class="ditem"><span class="n">배송비</span><span class="p">${wonTxt(o.shipping)}</span></div>` : '')
+    + `
     <div class="ditem" style="border-top:1px solid var(--line-2)">
       <span class="n" style="font-weight:800;color:var(--ink)">입금 금액</span>
       <span class="p" style="color:var(--accent-d)">${wonTxt(o.total)}</span>
@@ -1328,6 +1330,7 @@ function renderDone(o) {
     failed: '시트 전송 : 실패 — 주문은 이 브라우저에 저장됨'
   };
   st.textContent = map[o.sent] || '';
+  st.hidden = !CONFIG.account.isTest;
 }
 
 function resetFormUI() {
