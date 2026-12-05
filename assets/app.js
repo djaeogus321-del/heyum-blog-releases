@@ -80,6 +80,10 @@
     h += '<div class="sign-block">';
     h += '<p class="closing clause">' + esc(C.closing) + '</p>';
     h += '<div class="date-line">' + esc(CONTRACT_DATE) + '</div>';
+    /* 기본급여 (적용기간 6개월) */
+    h += '<div class="pay-line"><span class="pay-label">기본급여</span> : ' +
+      '<span class="fill-line" data-fill="pay"></span>' +
+      '<span class="pay-period">(적용기간 6개월)</span></div>';
 
     /* 甲 / 乙 표 */
     h += '<div class="party-grid">' +
@@ -223,7 +227,8 @@
     name: document.getElementById('fName'),
     birth: document.getElementById('fBirth'),
     phone: document.getElementById('fPhone'),
-    addr: document.getElementById('fAddr')
+    addr: document.getElementById('fAddr'),
+    pay: document.getElementById('fPay')
   };
 
   function fmtBirth(v) {
@@ -237,7 +242,8 @@
       name: f.name.value.trim(),
       birth: fmtBirth(f.birth.value),
       phone: f.phone.value.trim(),
-      addr: f.addr.value.trim()
+      addr: f.addr.value.trim(),
+      pay: f.pay.value.trim()
     };
     Object.keys(vals).forEach(function (k) {
       var nodes = docEl.querySelectorAll('[data-fill="' + k + '"]');
@@ -326,7 +332,7 @@
 
     /* 실시간 반영값 확정 */
     var fills = {
-      name: info.name, birth: info.birth, phone: info.phone, addr: info.addr
+      name: info.name, birth: info.birth, phone: info.phone, addr: info.addr, pay: info.pay
     };
     clone.querySelectorAll('[data-fill]').forEach(function (n) {
       n.textContent = fills[n.getAttribute('data-fill')] || '';
@@ -509,6 +515,7 @@
       birthRaw: f.birth.value,
       phone: f.phone.value.trim(),
       addr: f.addr.value.trim(),
+      pay: f.pay.value.trim(),
       stamp: nowStamp()
     };
   }
