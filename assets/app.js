@@ -221,7 +221,9 @@
     var prev = document.getElementById('sigPreview2');
     if (prev) prev.src = pad2.dataUrl() || '';
     var sp = document.querySelector('[data-sig="2"]');
-    if (sp) sp.style.display = pad2.dirty ? '' : 'none';
+    if (sp) {
+      if (pad2.dirty) sp.classList.add('has-sig'); else sp.classList.remove('has-sig');
+    }
   }
   Object.keys(f).forEach(function (k) {
     f[k].addEventListener('input', function () {
@@ -325,6 +327,7 @@
     var sigCell = clone.querySelector('[data-sig="2"]');
     if (sigCell) {
       sigCell.innerHTML = '';
+      sigCell.classList.add('has-sig');
       var im2 = document.createElement('img');
       im2.src = sig2;
       sigCell.appendChild(im2);

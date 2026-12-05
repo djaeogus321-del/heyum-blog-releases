@@ -98,7 +98,8 @@ body.inapp .notice-bar.only-app{display:block}
 .party th{width:5.6em;color:#5c626d;font-weight:600;background:#fafbfc;white-space:nowrap}
 .party td{font-weight:600}
 .party td .sig-preview{min-height:52px;display:flex;align-items:center}
-.party td .sig-preview img{max-width:100%;max-height:52px}
+.party td .sig-preview img{max-width:100%;max-height:52px;visibility:hidden}
+.party td .sig-preview.has-sig img{visibility:visible}
 
 /* ---------- 입력 폼 ---------- */
 .form-card{
@@ -181,6 +182,7 @@ body.inapp .notice-bar.only-app{display:block}
 #pdfHolder .confirm-line .cl-top{font-size:12.5px}
 #pdfHolder .sig-img{display:inline-block;vertical-align:middle;margin-left:6px}
 #pdfHolder .sig-img img{height:56px;display:block}
+#pdfHolder .party td .sig-preview img{visibility:visible}
 #pdfHolder .closing{margin-top:16px}
 #pdfHolder .date-line{margin:16px 0 14px;font-size:13.5px}
 #pdfHolder .party-grid{gap:8px}
