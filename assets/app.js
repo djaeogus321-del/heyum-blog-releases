@@ -23,11 +23,11 @@
       .replace(/\{\{PE\}\}/g, esc(PE))
       .replace(/\{\{NAME\}\}/g, '<span class="fill-name" data-fill="name"></span>');
   }
-  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function zeropad(n) { return n < 10 ? '0' + n : '' + n; }
   function nowStamp() {
     var d = new Date();
-    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' +
-      pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()) + ' (KST)';
+    return d.getFullYear() + '-' + zeropad(d.getMonth() + 1) + '-' + zeropad(d.getDate()) + ' ' +
+      zeropad(d.getHours()) + ':' + zeropad(d.getMinutes()) + ':' + zeropad(d.getSeconds()) + ' (KST)';
   }
   function safeFileName(s) {
     return String(s).replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '').slice(0, 20) || '서명자';
@@ -446,10 +446,12 @@
     busy = true;
     var btn = document.getElementById('btnSubmit');
     btn.disabled = true;
-    var info = collect();
-    var sig1 = pad1.dataUrl();
-    var sig2 = pad2.dataUrl();
+    var info, sig1, sig2;
     try {
+      window.__stage = 'collect';
+      info = collect();
+      sig1 = pad1.dataUrl();
+      sig2 = pad2.dataUrl();
       window.__stage = 'clone';
       var clone = buildDocClone(info, sig1, sig2, info.stamp);
       window.__stage = 'layout';
