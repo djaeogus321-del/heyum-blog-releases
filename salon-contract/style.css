@@ -243,6 +243,9 @@ body.inapp .notice-bar.only-app{display:block}
 .field .fixed-val .fv-date{letter-spacing:-.01em}
 .field .fixed-val .fv-tag{margin-left:auto;font-size:11px;font-weight:700;color:#6b7280;background:#e9ecf1;border-radius:6px;padding:3px 8px;white-space:nowrap}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two .dcell{display:block}
+.two .dcell .dl{display:block;font-size:10.5px;font-weight:700;color:#6b7280;margin:0 0 3px 2px}
+
 
 /* 기본급여 입력(금액 전용) — 하단 최종 서명 바로 위 */
 .pay-block{
