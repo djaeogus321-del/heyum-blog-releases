@@ -401,12 +401,14 @@
 
     var s7 = '<div class="d-sec">' +
       '<div class="d-h">7. 개인정보 수집·이용 및 사진 촬영 동의 <span class="who">(선택)</span></div>' +
-      '<div class="d-ck">' + box(S.p1 === 'agree') + '<span class="tx">동의함</span>' +
-      '<span style="display:inline-block;width:10px"></span>' + box(S.p1 === 'disagree') + '<span class="tx">동의하지 않음</span>' +
-      '<span class="tx" style="margin-left:8px">— 예약·시술 안내 및 AS 연락을 위해 이름·연락처를 수집·이용하는 것에 동의합니다. 보유 기간은 시술일로부터 1년이며, 고객 요청 시 삭제합니다.</span></div>' +
-      '<div class="d-ck" style="margin-top:3px">' + box(S.p2 === 'agree') + '<span class="tx">동의함</span>' +
-      '<span style="display:inline-block;width:10px"></span>' + box(S.p2 === 'disagree') + '<span class="tx">동의하지 않음</span>' +
-      '<span class="tx" style="margin-left:8px">— 시술 전·후 사진 촬영 및 매장 포트폴리오 활용에 동의합니다. 얼굴이 식별되는 사진은 별도 동의 없이 사용하지 않습니다.</span></div>' +
+      '<div class="d-ck">' +
+      '<span class="opts">' + box(S.p1 === 'agree') + '동의함</span>' +
+      '<span class="opts" style="margin-left:8px">' + box(S.p1 === 'disagree') + '동의하지 않음</span>' +
+      '<span class="tx" style="margin-left:6px">— 예약·시술 안내 및 AS 연락을 위해 이름·연락처를 수집·이용하는 것에 동의합니다. 보유 기간은 시술일로부터 1년이며, 고객 요청 시 삭제합니다.</span></div>' +
+      '<div class="d-ck">' +
+      '<span class="opts">' + box(S.p2 === 'agree') + '동의함</span>' +
+      '<span class="opts" style="margin-left:8px">' + box(S.p2 === 'disagree') + '동의하지 않음</span>' +
+      '<span class="tx" style="margin-left:6px">— 시술 전·후 사진 촬영 및 매장 포트폴리오 활용에 동의합니다. 얼굴이 식별되는 사진은 별도 동의 없이 사용하지 않습니다.</span></div>' +
       '</div>';
 
     var sigImg = function (src, alt) {
