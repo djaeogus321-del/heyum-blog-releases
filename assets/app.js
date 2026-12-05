@@ -65,6 +65,7 @@
       '<div class="pad-ph">서명</div>' +
       '</div>' +
       '<div class="pad-foot"><span class="cap">위 &lt;다음&gt; 조항의 내용을 확인하였습니다.</span>' +
+      '<span class="pad-msg" data-msg="1">서명해 주세요.</span>' +
       '<button type="button" class="clr" data-clr="1">지우기</button></div>' +
       '</div>';
 
@@ -134,6 +135,8 @@
   Pad.prototype.mark = function () {
     this.dirty = true;
     this.box.classList.add('dirty');
+    var msg = this.box.parentNode.querySelector('.pad-msg');
+    if (msg) msg.classList.remove('on');
     if (this.onChange) this.onChange();
   };
   Pad.prototype.bind = function () {
@@ -260,6 +263,7 @@
   function validate() {
     var bad = [];
     document.querySelectorAll('.field.bad').forEach(function (el) { el.classList.remove('bad'); });
+    document.querySelectorAll('.pad-msg.on').forEach(function (el) { el.classList.remove('on'); });
     if (!f.name.value.trim()) bad.push(fieldErr('name', '성명을 입력해 주세요.'));
     if (!f.birth.value) bad.push(fieldErr('birth', '생년월일을 선택해 주세요.'));
     var digits = f.phone.value.replace(/[^0-9]/g, '');
@@ -268,8 +272,16 @@
     if (!f.addr.value.trim()) bad.push(fieldErr('addr', '주소를 입력해 주세요.'));
     var day = parseInt(f.day.value, 10);
     if (!day || day < 1 || day > 31) bad.push(fieldErr('day', '계약일(일)을 1~31 사이로 입력해 주세요.'));
-    if (!pad1.dirty) bad.push(document.querySelector('[data-padbox="1"]'));
-    if (!pad2.dirty) bad.push(document.getElementById('pad2').parentNode);
+    if (!pad1.dirty) {
+      bad.push(document.querySelector('[data-padbox="1"]'));
+      var m1 = document.querySelector('[data-msg="1"]');
+      if (m1) m1.classList.add('on');
+    }
+    if (!pad2.dirty) {
+      bad.push(document.getElementById('pad2').parentNode);
+      var m2 = document.querySelector('[data-msg="2"]');
+      if (m2) m2.classList.add('on');
+    }
     return bad;
   }
   function flash(el) {

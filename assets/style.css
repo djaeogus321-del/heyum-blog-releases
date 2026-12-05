@@ -68,6 +68,8 @@ body.inapp .notice-bar.only-app{display:block}
 .pad-box.dirty .pad-ph{display:none}
 .pad-foot{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
 .pad-foot .cap{font-size:11.5px;color:var(--sub)}
+.pad-msg{display:none;color:#c0392b;font-size:11.5px;font-weight:700;margin-left:auto;margin-right:8px}
+.pad-msg.on{display:inline}
 .clr{border:1px solid var(--line);background:#fff;color:#3b414b;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600}
 .clr:active{background:#f1f2f4}
 
