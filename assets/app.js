@@ -319,9 +319,13 @@
       wrap.className = 'sig-img';
       var img = document.createElement('img');
       img.src = sig1;
+      img.alt = '확인인 서명';
       wrap.appendChild(img);
       padInline.parentNode.replaceChild(wrap, padInline);
     }
+    /* 화면용 안내 문구는 인쇄물에서 제거 */
+    var muted = clone.querySelector('.confirm-line .cl-top .muted');
+    if (muted) muted.textContent = '(서명)';
     /* 지우기 버튼/안내문 제거 */
     clone.querySelectorAll('.clr, .pad-ph, .pad-foot .cap').forEach(function (n) { n.remove(); });
     var pf = clone.querySelector('.pad-foot');
@@ -357,36 +361,84 @@
     return out;
   }
 
+  /* 조문을 제목 + 각 항 단위로 펼져 페이지를 더 촘촘하게 채운다 */
+  function unitsOf(src) {
+    var out = [];
+    Array.prototype.forEach.call(src.children, function (ch) {
+      if (ch.classList && ch.classList.contains('art')) {
+        var h = ch.querySelector('.art-h');
+        var items = ch.querySelectorAll('.items > .item');
+        if (h && items.length) {
+          h.classList.add('keep-next');
+          out.push(h);
+          Array.prototype.forEach.call(items, function (it) { out.push(it); });
+        } else {
+          out.push(ch);
+        }
+      } else {
+        out.push(ch);
+      }
+    });
+    return out;
+  }
+
   function layout(src) {
     holder.innerHTML = '';
     var pages = [];
     var page = createPage();
     pages.push(page);
     var content = page.querySelector('.pdf-content');
-    var queue = Array.prototype.slice.call(src.children);
+    var queue = unitsOf(src);
     var guard = 0;
+    var overPage = function () { return content.scrollHeight - content.clientHeight > 2; };
+    var nextPage = function () {
+      page = createPage();
+      pages.push(page);
+      content = page.querySelector('.pdf-content');
+    };
 
-    while (queue.length && guard++ < 4000) {
+    while (queue.length && guard++ < 5000) {
       var b = queue.shift();
       content.appendChild(b);
-      var over = content.scrollHeight - content.clientHeight;
-      if (over > 2) {
+      if (overPage()) {
         content.removeChild(b);
         if (content.children.length === 0) {
+          /* 한 장을 넘는 단일 블록 — 나눌 수 있으면 나누고, 아니면 그대로 둔다 */
           var parts = splitBlock(b);
           if (parts.length > 1) { queue = parts.concat(queue); continue; }
-          content.appendChild(b);           /* 단일 블록이 한 장보다 큼 — 그대로 */
-          page = createPage(); pages.push(page); content = page.querySelector('.pdf-content');
+          content.appendChild(b);
+          nextPage();
           continue;
         }
-        page = createPage(); pages.push(page); content = page.querySelector('.pdf-content');
+        nextPage();
         content.appendChild(b);
-        if (content.scrollHeight - content.clientHeight > 2 && content.children.length === 1) {
+        if (overPage() && content.children.length === 1) {
           content.removeChild(b);
           var parts2 = splitBlock(b);
           if (parts2.length > 1) { queue = parts2.concat(queue); continue; }
           content.appendChild(b);
         }
+        continue;
+      }
+      /* 제목은 다음 항과 함께 있어야 함 */
+      if (b.classList && b.classList.contains('keep-next') && queue.length) {
+        var n = queue[0];
+        content.appendChild(n);
+        if (overPage()) {
+          content.removeChild(n);
+          content.removeChild(b);
+          if (content.children.length === 0) {
+            content.appendChild(b);
+            content.appendChild(n);
+            queue.shift();
+            nextPage();
+            continue;
+          }
+          nextPage();
+          content.appendChild(b);
+          content.appendChild(n);
+        }
+        queue.shift();
       }
     }
     return pages;

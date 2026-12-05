@@ -178,10 +178,10 @@ body.inapp .notice-bar.only-app{display:block}
 #pdfHolder .item.sub{font-size:13px}
 #pdfHolder .item .n{min-width:1.3em}
 #pdfHolder .item.plain .t{text-indent:1.3em}
-#pdfHolder .confirm-line{border:1px solid #dfe3e8;border-radius:8px;padding:9px 11px;margin:12px 0 14px}
+#pdfHolder .confirm-line{border:1px solid #dfe3e8;border-radius:8px;padding:8px 12px 6px;margin:12px 0 14px}
 #pdfHolder .confirm-line .cl-top{font-size:12.5px}
 #pdfHolder .sig-img{display:inline-block;vertical-align:middle;margin-left:6px}
-#pdfHolder .sig-img img{height:56px;display:block}
+#pdfHolder .sig-img img{height:64px;display:block;margin-top:2px}
 #pdfHolder .party td .sig-preview img{visibility:visible}
 #pdfHolder .closing{margin-top:16px}
 #pdfHolder .date-line{margin:16px 0 14px;font-size:13.5px}
