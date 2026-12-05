@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#111318">
 <title>색담 업무위탁계약서 · 전자서명</title>
-<link rel="stylesheet" href="../assets/style.css?v=20261205h">
+<link rel="stylesheet" href="../assets/style.css?v=20261205i">
 </head>
 <body>
 <div class="wrap">
@@ -62,11 +62,10 @@
       <div class="err">주소를 입력해 주세요.</div>
     </div>
 
-    <div class="field" data-key="day">
-      <label for="fDay">계약일 (2026년 12월)<span class="req">*</span></label>
-      <input id="fDay" type="number" inputmode="numeric" min="1" max="31" step="1" value="5">
-      <div class="err">계약일(일)을 1~31 사이로 입력해 주세요.</div>
-      <div class="sub">비워두면 오늘 날짜로 표시됩니다. 계약서 하단 "2026년 12월 ○일"에 반영됩니다.</div>
+    <div class="field day-fixed" data-key="day">
+      <label>계약일</label>
+      <div class="fixed-val"><span class="fv-date"></span><span class="fv-tag">수정 불가</span></div>
+      <div class="sub">계약기간 시작일(<span class="fv-period"></span>)로 확정되어 있으며 서명자가 변경할 수 없습니다.</div>
     </div>
 
     <div class="sig-sec">
@@ -113,9 +112,9 @@
 <div id="pdfHolder" aria-hidden="true"></div>
 
 <script>window.CONTRACT_CONFIG = { periodStart: "2026년 11월 25일", periodEnd: "2027년 11월 25일", company: "색담(신당점)" };</script>
-<script src="../assets/html2canvas.min.js?v=20261205h"></script>
-<script src="../assets/jspdf.umd.min.js?v=20261205h"></script>
-<script src="../assets/contract-data.js?v=20261205h"></script>
-<script src="../assets/app.js?v=20261205h"></script>
+<script src="../assets/html2canvas.min.js?v=20261205i"></script>
+<script src="../assets/jspdf.umd.min.js?v=20261205i"></script>
+<script src="../assets/contract-data.js?v=20261205i"></script>
+<script src="../assets/app.js?v=20261205i"></script>
 </body>
 </html>

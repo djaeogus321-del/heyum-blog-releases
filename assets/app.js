@@ -11,6 +11,8 @@
   var PS = CFG.periodStart || '2026년 11월 25일';
   var PE = CFG.periodEnd || '2027년 11월 25일';
   var COMPANY = CFG.company || '색담(신당점)';
+  /* 계약 체결일(계약서 하단 계약일) = 계약기간 시작일 고정값. 서명자가 수정할 수 없다. */
+  var CONTRACT_DATE = CFG.contractDate || PS;
 
   /* ---------------- 유틸 ---------------- */
   function esc(s) {
@@ -24,6 +26,10 @@
       .replace(/\{\{NAME\}\}/g, '<span class="fill-name" data-fill="name"></span>');
   }
   function zeropad(n) { return n < 10 ? '0' + n : '' + n; }
+  function shortDate(str) {
+    var m = /(\d{4})\D+(\d{1,2})\D+(\d{1,2})/.exec(String(str || ''));
+    return m ? m[1] + '.' + zeropad(parseInt(m[2], 10)) + '.' + zeropad(parseInt(m[3], 10)) : String(str || '');
+  }
   function nowStamp() {
     var d = new Date();
     return d.getFullYear() + '-' + zeropad(d.getMonth() + 1) + '-' + zeropad(d.getDate()) + ' ' +
@@ -73,7 +79,7 @@
 
     h += '<div class="sign-block">';
     h += '<p class="closing clause">' + esc(C.closing) + '</p>';
-    h += '<div class="date-line">2026년 12월 <span class="fill-line" data-fill="day">5</span>일</div>';
+    h += '<div class="date-line">' + esc(CONTRACT_DATE) + '</div>';
 
     /* 甲 / 乙 표 */
     h += '<div class="party-grid">' +
@@ -81,6 +87,13 @@
       '<tr><th>상호</th><td>' + esc(COMPANY) + '</td></tr>' +
       '<tr><th>대표자</th><td>' + esc(C.partyA.ceo) + '</td></tr>' +
       '<tr><th>소재지</th><td>' + esc(C.partyA.address) + '</td></tr>' +
+      '<tr class="sig-row"><th>서명</th><td><div class="party-pad">' +
+        '<div class="pad-box party-pad-box" data-padbox="3">' +
+        '<canvas id="pad3" aria-label="갑 대표자 서명"></canvas>' +
+        '<div class="pad-ph">서명 (선택)</div></div>' +
+        '<div class="pad-foot"><span class="cap">선택 사항 · 비어 있어도 저장됩니다.</span>' +
+        '<button type="button" class="clr" data-clr="3">지우기</button></div>' +
+      '</div></td></tr>' +
       '</table></div>' +
       '<div class="party"><h3>乙 (수탁자)</h3><table>' +
       '<tr><th>성명</th><td><span data-fill="name"></span></td></tr>' +
@@ -95,6 +108,10 @@
     docEl.innerHTML = h;
   }
   renderDoc();
+
+  /* 계약일 고정 표시(수정 불가) */
+  document.querySelectorAll('.fv-date').forEach(function (n) { n.textContent = CONTRACT_DATE; });
+  document.querySelectorAll('.fv-period').forEach(function (n) { n.textContent = shortDate(PS); });
 
   /* ---------------- 서명 패드 ---------------- */
   function Pad(canvas) {
@@ -193,11 +210,12 @@
 
   var pad1 = new Pad(document.getElementById('pad1'));
   var pad2 = new Pad(document.getElementById('pad2'));
+  var pad3 = new Pad(document.getElementById('pad3'));
 
   var resizeTimer = null;
   window.addEventListener('resize', function () {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () { pad1.resize(); pad2.resize(); }, 220);
+    resizeTimer = setTimeout(function () { pad1.resize(); pad2.resize(); pad3.resize(); }, 220);
   });
 
   /* ---------------- 입력 ↔ 본문 실시간 연동 ---------------- */
@@ -205,8 +223,7 @@
     name: document.getElementById('fName'),
     birth: document.getElementById('fBirth'),
     phone: document.getElementById('fPhone'),
-    addr: document.getElementById('fAddr'),
-    day: document.getElementById('fDay')
+    addr: document.getElementById('fAddr')
   };
 
   function fmtBirth(v) {
@@ -220,8 +237,7 @@
       name: f.name.value.trim(),
       birth: fmtBirth(f.birth.value),
       phone: f.phone.value.trim(),
-      addr: f.addr.value.trim(),
-      day: f.day.value ? String(parseInt(f.day.value, 10)) : ''
+      addr: f.addr.value.trim()
     };
     Object.keys(vals).forEach(function (k) {
       var nodes = docEl.querySelectorAll('[data-fill="' + k + '"]');
@@ -243,13 +259,6 @@
   });
   pad2.onChange = sync;
 
-  /* 오늘 날짜를 계약일 기본값으로 */
-  (function () {
-    var d = new Date();
-    if (!f.day.value) {
-      f.day.value = d.getMonth() === 11 ? d.getDate() : d.getDate();
-    }
-  })();
   sync();
 
   /* ---------------- 검증 ---------------- */
@@ -270,8 +279,6 @@
     if (!f.phone.value.trim()) bad.push(fieldErr('phone', '연락처를 입력해 주세요.'));
     else if (digits.length < 9) bad.push(fieldErr('phone', '연락처를 정확히 입력해 주세요.'));
     if (!f.addr.value.trim()) bad.push(fieldErr('addr', '주소를 입력해 주세요.'));
-    var day = parseInt(f.day.value, 10);
-    if (!day || day < 1 || day > 31) bad.push(fieldErr('day', '계약일(일)을 1~31 사이로 입력해 주세요.'));
     if (!pad1.dirty) {
       bad.push(document.querySelector('[data-padbox="1"]'));
       var m1 = document.querySelector('[data-msg="1"]');
@@ -311,7 +318,7 @@
     return p;
   }
 
-  function buildDocClone(info, sig1, sig2, stamp) {
+  function buildDocClone(info, sig1, sig2, sig3, stamp) {
     var clone = docEl.cloneNode(true);
     clone.removeAttribute('id');
     clone.classList.add('pdfdoc');
@@ -319,7 +326,7 @@
 
     /* 실시간 반영값 확정 */
     var fills = {
-      name: info.name, birth: info.birth, phone: info.phone, addr: info.addr, day: info.day
+      name: info.name, birth: info.birth, phone: info.phone, addr: info.addr
     };
     clone.querySelectorAll('[data-fill]').forEach(function (n) {
       n.textContent = fills[n.getAttribute('data-fill')] || '';
@@ -337,6 +344,24 @@
       wrap.appendChild(img);
       padInline.parentNode.replaceChild(wrap, padInline);
     }
+    /* 甲 대표자 서명(선택) — 있으면 서명 이미지, 없으면 (서명) 표기 유지 */
+    var padA = clone.querySelector('[data-padbox="3"]');
+    if (padA) {
+      var aHost = padA.parentNode; /* .party-pad */
+      var aBox = document.createElement('div');
+      if (sig3) {
+        aBox.className = 'sig-preview has-sig';
+        var imA = document.createElement('img');
+        imA.src = sig3;
+        imA.alt = '갑 대표자 서명';
+        aBox.appendChild(imA);
+      } else {
+        aBox.className = 'sig-preview sig-empty';
+        aBox.textContent = '(서명)';
+      }
+      aHost.parentNode.replaceChild(aBox, aHost);
+    }
+
     /* 화면용 안내 문구는 인쇄물에서 제거 */
     var muted = clone.querySelector('.confirm-line .cl-top .muted');
     if (muted) muted.textContent = '(서명)';
@@ -484,7 +509,6 @@
       birthRaw: f.birth.value,
       phone: f.phone.value.trim(),
       addr: f.addr.value.trim(),
-      day: String(parseInt(f.day.value, 10)),
       stamp: nowStamp()
     };
   }
@@ -524,16 +548,17 @@
     busy = true;
     var btn = document.getElementById('btnSubmit');
     btn.disabled = true;
-    var info, sig1, sig2;
+    var info, sig1, sig2, sig3;
     try {
       window.__stage = 'collect';
       info = collect();
       sig1 = pad1.dataUrl();
       sig2 = pad2.dataUrl();
+      sig3 = pad3.dataUrl();
       window.__stage = 'preload';
-      await Promise.all([loadImage(sig1), loadImage(sig2)]);
+      await Promise.all([loadImage(sig1), loadImage(sig2), loadImage(sig3)]);
       window.__stage = 'clone';
-      var clone = buildDocClone(info, sig1, sig2, info.stamp);
+      var clone = buildDocClone(info, sig1, sig2, sig3, info.stamp);
       window.__stage = 'layout';
       var pages = layout(clone);
       window.__stage = 'layout-done:' + pages.length;
@@ -604,10 +629,11 @@
   });
   document.getElementById('btnPrint').addEventListener('click', function () { window.print(); });
 
+  var padMap = { '1': pad1, '2': pad2, '3': pad3 };
   document.querySelectorAll('[data-clr]').forEach(function (b) {
     b.addEventListener('click', function () {
       var n = b.getAttribute('data-clr');
-      (n === '1' ? pad1 : pad2).clear();
+      if (padMap[n]) padMap[n].clear();
     });
   });
 

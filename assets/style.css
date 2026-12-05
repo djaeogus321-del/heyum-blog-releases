@@ -102,6 +102,14 @@ body.inapp .notice-bar.only-app{display:block}
 .party td .sig-preview{min-height:52px;display:flex;align-items:center}
 .party td .sig-preview img{max-width:100%;max-height:52px;visibility:hidden}
 .party td .sig-preview.has-sig img{visibility:visible}
+/* 甲 대표자 서명(선택) */
+.party .party-pad{margin:0}
+.party .party-pad-box{margin-top:0;border-radius:8px}
+.party .party-pad-box canvas{height:96px}
+.party .party-pad .pad-foot{margin-top:5px}
+.party .party-pad .pad-foot .cap{font-size:10.5px;line-height:1.4}
+.party .party-pad .clr{padding:4px 10px;font-size:11px}
+.party td .sig-preview.sig-empty{color:#8a919c;font-size:13px;font-weight:400}
 
 /* ---------- 입력 폼 ---------- */
 .form-card{
@@ -123,6 +131,9 @@ body.inapp .notice-bar.only-app{display:block}
 .field.bad input{border-color:#e08080;background:#fffafa}
 .field.bad .err{display:block}
 .field .sub{font-size:11px;color:#8a919c;margin-top:4px}
+.field .fixed-val{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#f7f8fa;border-radius:10px;padding:12px;font-size:16px;font-weight:700;color:var(--ink)}
+.field .fixed-val .fv-date{letter-spacing:-.01em}
+.field .fixed-val .fv-tag{margin-left:auto;font-size:11px;font-weight:700;color:#6b7280;background:#e9ecf1;border-radius:6px;padding:3px 8px;white-space:nowrap}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sig-sec{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
 .btn-primary{
