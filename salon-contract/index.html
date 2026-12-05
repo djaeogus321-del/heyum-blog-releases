@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#111318">
+<title>미용실 업무위탁계약서 · 전자서명 (헤엄 무료 배포)</title>
+<link rel="stylesheet" href="style.css?v=20261205a">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <span class="tb-title">업무위탁계약서</span>
+    <span class="tb-period" id="tbPeriod">계약기간 미설정</span>
+  </div>
+
+  <div class="hero">
+    <div class="gift">헤엄(@hair_eom) 무료 배포</div>
+    <h1>미용실 업무위탁계약서</h1>
+    <p class="shop-line" id="shopLine" style="display:none"></p>
+    <p>계약서의 <b>빈칸을 그대로 눌러</b> 매장 정보를 입력할 수 있습니다. 다 입력한 뒤 <b>매장 전용 링크</b>를 복사해 디자이너에게 보내면, 디자이너는 링크에서 인적사항 입력과 서명만 하면 됩니다.</p>
+    <div class="steps"><span>① 빈칸에 매장 정보 입력</span><span>② 매장 전용 링크 복사</span><span>③ 디자이너 서명</span><span>④ PDF 저장</span></div>
+  </div>
+
+  <div class="notice-bar" id="cfgBanner"></div>
+
+  <!-- ===== 매장(갑) 정보 설정 ===== -->
+  <section class="cfg-card" id="cfgCard">
+    <div class="cfg-head" id="cfgHead" role="button" tabindex="0" aria-expanded="false" aria-controls="cfgBody">
+      <span class="ch-t">매장(갑) 정보 설정</span>
+      <span class="ch-s" id="cfgSum">입력 전</span>
+      <span class="ch-ico" aria-hidden="true"></span>
+    </div>
+    <div class="cfg-body" id="cfgBody">
+
+      <div class="field">
+        <label for="sShop">매장명 <span class="req">*</span></label>
+        <input id="sShop" type="text" data-bind="shop" autocomplete="organization" placeholder="예) ○○헤어 ○○점">
+      </div>
+
+      <div class="field">
+        <label for="sCeo">대표자 성명</label>
+        <input id="sCeo" type="text" data-bind="ceo" autocomplete="name" placeholder="예) 홍길동">
+      </div>
+
+      <div class="field">
+        <label for="sAddr">매장 소재지</label>
+        <input id="sAddr" type="text" data-bind="addr" autocomplete="street-address" placeholder="예) 서울특별시 ○○구 ○○로 00, 2층">
+      </div>
+
+      <div class="field">
+        <div class="fhead"><label>계약기간 <span class="req">*</span></label><button type="button" class="mini-btn" id="btnQuick">오늘부터 1년</button></div>
+        <div class="two">
+          <input id="sPs" type="date" data-bind="ps" aria-label="계약기간 시작일">
+          <input id="sPe" type="date" data-bind="pe" aria-label="계약기간 종료일">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="sCd">계약 작성일</label>
+        <input id="sCd" type="date" data-bind="cd">
+        <div class="sub">비워두면 계약기간 시작일로 인쇄됩니다.</div>
+      </div>
+
+      <div class="field">
+        <label for="sPayMode">기본급여</label>
+        <select id="sPayMode" data-bind="payOn">
+          <option value="0">사용 안 함 (계약서에 표시하지 않음)</option>
+          <option value="1">사용 (금액 입력)</option>
+        </select>
+        <div class="pay-row" id="payRow">
+          <div class="pay-input">
+            <input id="sPay" type="text" inputmode="numeric" data-bind="pay" data-money="1" autocomplete="off" placeholder="예) 2,500,000" aria-label="기본급여 금액(원)">
+            <span class="unit">원</span>
+          </div>
+          <div class="pay-pm">적용기간 <input id="sPm" type="text" inputmode="numeric" data-bind="pm" autocomplete="off" aria-label="적용기간 개월 수"> 개월</div>
+          <div class="sub">숫자만 입력하면 천 단위 콤마가 붙습니다. 계약서에는 <b>2,500,000원 (적용기간 6개월)</b> 형태로 들어갑니다.</div>
+        </div>
+      </div>
+
+      <div class="link-box">
+        <button type="button" class="btn-primary" id="btnLink">우리 매장 전용 링크 복사</button>
+        <div class="copy-msg" id="copyMsg">매장명과 계약기간을 입력하면 링크가 만들어집니다.</div>
+        <div class="cfg-out" id="linkOut">
+          <label for="linkInput">매장 전용 링크 (변경할 때마다 다시 복사하세요)</label>
+          <input id="linkInput" type="text" readonly onclick="this.select()" spellcheck="false">
+          <div class="row">
+            <button type="button" class="btn-secondary" id="btnCopyAgain">다시 복사</button>
+            <button type="button" class="btn-secondary" id="btnOpenLink">새 창에서 확인</button>
+          </div>
+          <p class="sub">링크에는 입력한 매장 정보가 담겨 있습니다. 원하시는 분에게만 보내 주세요. 서버에는 아무것도 저장되지 않습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 계약서 본문 ===== -->
+  <article class="doc" id="doc"></article>
+
+  <!-- ===== 乙 인적사항 · 최종 서명 ===== -->
+  <section class="form-card" id="signForm">
+    <h2>乙 인적사항 입력</h2>
+    <p class="desc">위 계약서의 빈칸에 직접 입력해도 되고, 여기에 입력해도 <b>계약서에 동시에 반영</b>됩니다.</p>
+
+    <div class="field" data-key="name">
+      <label for="fName">성명<span class="req">*</span></label>
+      <input id="fName" type="text" data-bind="name" inputmode="text" autocomplete="name" placeholder="예) 홍길동">
+      <div class="err">성명을 입력해 주세요.</div>
+    </div>
+
+    <div class="field" data-key="birth">
+      <label for="fBirth">생년월일<span class="req">*</span></label>
+      <input id="fBirth" type="date" data-bind="birth" autocomplete="bday" min="1940-01-01" max="2010-12-31">
+      <div class="err">생년월일을 선택해 주세요.</div>
+    </div>
+
+    <div class="field" data-key="phone">
+      <label for="fPhone">연락처<span class="req">*</span></label>
+      <input id="fPhone" type="tel" data-bind="phone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
+      <div class="err">연락처를 정확히 입력해 주세요.</div>
+    </div>
+
+    <div class="field" data-key="addr">
+      <label for="fAddr">주소<span class="req">*</span></label>
+      <input id="fAddr" type="text" data-bind="baddr" autocomplete="street-address" placeholder="예) 서울특별시 ○○구 ○○로 00, 000호">
+      <div class="err">주소를 입력해 주세요.</div>
+    </div>
+
+    <div class="field" data-key="cd">
+      <label for="fCd">계약일</label>
+      <input id="fCd" type="date" data-bind="cd">
+      <div class="sub">계약서 하단의 날짜이며, 비워두면 계약기간 시작일로 인쇄됩니다.</div>
+    </div>
+
+    <div class="sig-sec">
+      <h2>최종 서명</h2>
+      <p class="desc">계약 내용을 모두 확인하신 뒤 아래 칸에 서명해 주세요.</p>
+      <div class="pad-box" data-padbox="2">
+        <canvas id="pad2" aria-label="최종 서명"></canvas>
+        <div class="pad-ph">서명</div>
+      </div>
+      <div class="pad-foot">
+        <span class="cap">서명 후 "서명 완료" 버튼을 눌러 주세요.</span>
+        <span class="pad-msg" data-msg="2">서명해 주세요.</span>
+        <button type="button" class="clr" data-clr="2">지우기</button>
+      </div>
+    </div>
+
+    <button type="button" class="btn-primary" id="btnSubmit">서명 완료 및 계약서 PDF 저장</button>
+    <div class="progress" id="progress"><span class="pt">PDF 준비 중…</span><div class="bar"><i></i></div></div>
+    <div id="errBox" style="display:none;margin-top:12px;background:#fdf2f2;border:1px solid #eccaca;color:#8f2f2f;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.6"></div>
+    <p class="hint">
+      PDF는 인적사항·두 곳의 서명·서명 완료 시각이 모두 포함된 <b>읽기 전용 A4 문서</b>로 저장됩니다.<br>
+      저장 파일명 : <b>매장명_업무위탁계약서_성명.pdf</b>
+    </p>
+  </section>
+
+  <!-- ===== 완료 ===== -->
+  <section class="done-card" id="doneCard">
+    <h2>서명이 완료되었습니다</h2>
+    <div class="stamp" id="doneStamp">서명 완료 일시 : -</div>
+    <p id="doneFile">-</p>
+    <p>PDF가 자동으로 저장되지 않았다면 아래 버튼을 눌러 다시 저장해 주세요.</p>
+    <button type="button" class="btn-ghost solid" id="btnResave">PDF 다시 저장</button>
+    <button type="button" class="btn-ghost" id="btnOpen">PDF 새 창에서 열기</button>
+    <button type="button" class="btn-ghost" id="btnPrint">인쇄로 저장</button>
+    <p class="hint">
+      <b>PDF가 열리지 않을 때</b> — 카카오톡·인스타 등 앱 안에서 열었다면 우측 상단 <b>⋮</b> → <b>다른 브라우저로 열기</b>로
+      크롬/사파리에서 다시 열고 저장해 주세요. 아이폰은 "새 창에서 열기" 후 공유 → 파일에 저장을 이용하시면 됩니다.
+    </p>
+  </section>
+
+  <footer class="brand-credit">
+    <p><b>헤엄(@hair_eom) 무료 배포</b> · 미용실 원장님용 표준 업무위탁계약서 양식</p>
+    <p>입력한 정보는 서버로 전송되지 않고 이 기기 안에서만 처리됩니다.</p>
+  </footer>
+</div>
+
+<div id="pdfHolder" aria-hidden="true"></div>
+
+<script src="html2canvas.min.js?v=20261205a"></script>
+<script src="jspdf.umd.min.js?v=20261205a"></script>
+<script src="data.js?v=20261205a"></script>
+<script src="app.js?v=20261205a"></script>
+</body>
+</html>
