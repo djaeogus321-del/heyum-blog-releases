@@ -82,7 +82,7 @@
     h += '<div class="date-line">' + esc(CONTRACT_DATE) + '</div>';
     /* 기본급여 (적용기간 6개월) */
     h += '<div class="pay-line"><span class="pay-label">기본급여</span> : ' +
-      '<span class="fill-line" data-fill="pay"></span>' +
+      '<span class="fill-line" data-fill="pay"></span> ' +
       '<span class="pay-period">(적용기간 6개월)</span></div>';
 
     /* 甲 / 乙 표 */
