@@ -139,6 +139,35 @@ body.inapp .notice-bar.only-app{display:block}
 .field .fixed-val .fv-date{letter-spacing:-.01em}
 .field .fixed-val .fv-tag{margin-left:auto;font-size:11px;font-weight:700;color:#6b7280;background:#e9ecf1;border-radius:6px;padding:3px 8px;white-space:nowrap}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* 기본급여 입력(금액 전용) — 하단 최종 서명 바로 위 */
+.pay-block{
+  margin:16px 0 2px;padding:13px 13px 11px;
+  border:1.5px solid #e4d3ae;background:#fffdf6;border-radius:12px;
+}
+.pay-block .pb-head{display:flex;align-items:center;gap:7px;margin-bottom:8px;flex-wrap:wrap}
+.pay-block .pb-head label{font-size:13px;font-weight:800;color:#2b2f38;letter-spacing:-.01em}
+.pay-block .pb-period{
+  font-size:11px;font-weight:800;color:#7a5c22;background:#f1e2c0;
+  border-radius:6px;padding:2px 7px;white-space:nowrap;
+}
+.pay-block .pb-note{margin-left:auto;font-size:10.5px;font-weight:700;color:#9a8a6a;white-space:nowrap}
+.pay-input-wrap{position:relative;display:flex;align-items:center}
+.pay-input-wrap input{
+  width:100%;border:1px solid #d8d2c2;border-radius:10px;background:#fff;
+  padding:13px 38px 13px 13px;font-size:19px;font-weight:800;color:var(--ink);
+  font-family:inherit;font-variant-numeric:tabular-nums;letter-spacing:.01em;
+  text-align:left;appearance:none;
+}
+.pay-input-wrap input:not(:placeholder-shown){text-align:right}
+.pay-input-wrap input::placeholder{font-size:15px;font-weight:600;color:#b6bcc6}
+.pay-input-wrap input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(176,138,79,.16)}
+.pay-input-wrap .pay-unit{
+  position:absolute;right:13px;font-size:14px;font-weight:800;color:#6b7280;pointer-events:none;
+}
+.pay-block .sub{font-size:11px;color:#8a8272;margin-top:6px;line-height:1.5}
+.pay-block .sub b{color:#6b5a33}
+
 .sig-sec{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
 .btn-primary{
   display:block;width:100%;margin-top:16px;border:0;border-radius:12px;
@@ -203,6 +232,7 @@ body.inapp .notice-bar.only-app{display:block}
 #pdfHolder .closing{margin-top:16px}
 #pdfHolder .date-line{margin:16px 0 14px;font-size:13.5px}
 #pdfHolder .pay-line{font-size:12.5px;margin:0 0 10px}
+#pdfHolder .pay-line .fill-line{border-bottom-color:#333}
 #pdfHolder .party-grid{gap:8px}
 #pdfHolder .party th,#pdfHolder .party td{font-size:11.5px;padding:5px 8px}
 #pdfHolder .party th{width:5.2em}

@@ -38,6 +38,12 @@
   function safeFileName(s) {
     return String(s).replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '').slice(0, 20) || '서명자';
   }
+  /* 금액: 숫자만 추출 + 천 단위 콤마 */
+  function digitsOf(s) { return String(s == null ? '' : s).replace(/[^0-9]/g, ''); }
+  function fmtMoney(v) {
+    var d = digitsOf(v);
+    return d ? d.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '';
+  }
 
   /* ---------------- 계약서 렌더링 ---------------- */
   var docEl = document.getElementById('doc');
@@ -243,7 +249,7 @@
       birth: fmtBirth(f.birth.value),
       phone: f.phone.value.trim(),
       addr: f.addr.value.trim(),
-      pay: f.pay.value.trim()
+      pay: f.pay.value ? fmtMoney(f.pay.value) + '원' : ''
     };
     Object.keys(vals).forEach(function (k) {
       var nodes = docEl.querySelectorAll('[data-fill="' + k + '"]');
@@ -256,6 +262,33 @@
       if (pad2.dirty) sp.classList.add('has-sig'); else sp.classList.remove('has-sig');
     }
   }
+  /* 기본급여 입력: 숫자만 허용 + 천 단위 콤마 자동 포맷 (모바일 숫자 키패드) */
+  (function bindPayInput() {
+    var el = f.pay;
+    if (!el) return;
+    el.addEventListener('input', function () {
+      var caret = el.selectionStart == null ? el.value.length : el.selectionStart;
+      var kept = digitsOf(el.value.slice(0, caret)).length;
+      var digits = digitsOf(el.value).slice(0, 15);
+      if (kept > digits.length) kept = digits.length;
+      var pretty = fmtMoney(digits);
+      if (pretty !== el.value) el.value = pretty;
+      var pos = 0;
+      if (kept > 0) {
+        var seen = 0;
+        for (var i = 0; i < pretty.length; i++) {
+          if (/[0-9]/.test(pretty.charAt(i))) seen++;
+          if (seen >= kept) { pos = i + 1; break; }
+        }
+      }
+      try { el.setSelectionRange(pos, pos); } catch (e) {}
+    });
+    el.addEventListener('blur', function () {
+      var pretty = fmtMoney(el.value);
+      if (pretty !== el.value) el.value = pretty;
+    });
+  })();
+
   Object.keys(f).forEach(function (k) {
     f[k].addEventListener('input', function () {
       f[k].closest('.field') && f[k].closest('.field').classList.remove('bad');
@@ -515,7 +548,7 @@
       birthRaw: f.birth.value,
       phone: f.phone.value.trim(),
       addr: f.addr.value.trim(),
-      pay: f.pay.value.trim(),
+      pay: f.pay.value ? fmtMoney(f.pay.value) + '원' : '',
       stamp: nowStamp()
     };
   }

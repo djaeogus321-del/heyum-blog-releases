@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#111318">
 <title>색담 업무위탁계약서 · 전자서명</title>
-<link rel="stylesheet" href="../assets/style.css?v=20261205k">
+<link rel="stylesheet" href="../assets/style.css?v=20261205l">
 </head>
 <body>
 <div class="wrap">
@@ -62,16 +62,24 @@
       <div class="err">주소를 입력해 주세요.</div>
     </div>
 
-    <div class="field" data-key="pay">
-      <label for="fPay">기본급여 (6개월)<span class="opt">선택</span></label>
-      <input id="fPay" type="text" inputmode="text" placeholder="예) 250만원 또는 2,500,000원">
-      <div class="sub">입력한 금액이 계약서 하단 기본급여란에 그대로 표시됩니다. 비워두면 빈칸으로 저장됩니다.</div>
-    </div>
-
     <div class="field day-fixed" data-key="day">
       <label>계약일</label>
       <div class="fixed-val"><span class="fv-date"></span><span class="fv-tag">수정 불가</span></div>
       <div class="sub">계약기간 시작일(<span class="fv-period"></span>)로 확정되어 있으며 서명자가 변경할 수 없습니다.</div>
+    </div>
+
+    <div class="pay-block" data-key="pay">
+      <div class="pb-head">
+        <label for="fPay">기본급여</label>
+        <span class="pb-period">적용기간 6개월</span>
+        <span class="pb-note">숫자만 입력</span>
+      </div>
+      <div class="pay-input-wrap">
+        <input id="fPay" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done"
+               placeholder="예) 2,500,000" aria-label="기본급여 금액(원)">
+        <span class="pay-unit">원</span>
+      </div>
+      <div class="sub">숫자만 입력하면 <b>천 단위 콤마</b>가 자동으로 붙습니다. 계약서에는 <b>2,500,000원 (적용기간 6개월)</b> 형태로 들어가고, 비워두면 빈칸으로 저장됩니다.</div>
     </div>
 
     <div class="sig-sec">
@@ -118,9 +126,9 @@
 <div id="pdfHolder" aria-hidden="true"></div>
 
 <script>window.CONTRACT_CONFIG = { periodStart: "2026년 11월 20일", periodEnd: "2027년 11월 20일", company: "색담(신당점)" };</script>
-<script src="../assets/html2canvas.min.js?v=20261205k"></script>
-<script src="../assets/jspdf.umd.min.js?v=20261205k"></script>
-<script src="../assets/contract-data.js?v=20261205k"></script>
-<script src="../assets/app.js?v=20261205k"></script>
+<script src="../assets/html2canvas.min.js?v=20261205l"></script>
+<script src="../assets/jspdf.umd.min.js?v=20261205l"></script>
+<script src="../assets/contract-data.js?v=20261205l"></script>
+<script src="../assets/app.js?v=20261205l"></script>
 </body>
 </html>
