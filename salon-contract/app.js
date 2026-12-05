@@ -58,7 +58,7 @@
       zeropad(d.getHours()) + ':' + zeropad(d.getMinutes()) + ':' + zeropad(d.getSeconds()) + ' (KST)';
   }
   function safeFileName(s) {
-    return String(s == null ? '' : s).replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '').slice(0, 24);
+    return String(s == null ? '' : s).replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
   }
 
   /* ---------------- 상태 ---------------- */
@@ -72,6 +72,7 @@
   var MAXLEN = { shop: 40, ceo: 24, addr: 90, name: 24, phone: 20, baddr: 90 };
 
   function displayOf(k) {
+    if (k === 'cd') return dLong(S.cd || S.ps);
     if (DATE_KEYS[k]) return dLong(S[k]);
     if (k === 'pay') return S.pay ? fmtMoney(S.pay) + '원' : '';
     if (k === 'pm') return S.pm || '';
@@ -322,7 +323,7 @@
     var pl = $('payLine');
     if (pl) pl.classList.toggle('off', !S.payOn);
     var pr = $('payRow');
-    if (pr) pr.style.display = S.payOn ? '' : 'none';
+    if (pr) pr.classList.toggle('on', !!S.payOn);
   }
 
   /* ---------------- 인라인(본문) 입력 ---------------- */
@@ -626,6 +627,7 @@
   var busy = false;
 
   function pdfValueOf(k) {
+    if (k === 'cd') return dLong(S.cd || S.ps);
     if (DATE_KEYS[k]) return dLong(S[k]);
     if (k === 'pay') return S.pay ? fmtMoney(S.pay) + '원' : '';
     if (k === 'pm') return S.pm || '';
@@ -662,6 +664,8 @@
       var v = pdfValueOf(n.getAttribute('data-fill'));
       n.removeAttribute('contenteditable');
       n.removeAttribute('data-ph');
+      n.removeAttribute('role');
+      n.removeAttribute('aria-label');
       n.classList.remove('is-empty', 'editing');
       n.textContent = v || ' ';
       if (!v) {
