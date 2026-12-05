@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f2f0ec">
+<title>시술 동의서 (전자서명·PDF) · 헤엄 무료 배포</title>
+<link rel="stylesheet" href="style.css?v=20261205a">
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="gift">헤엄(@hair_eom) 무료 배포</div>
+    <h1>시술 동의서</h1>
+    <p class="sub">Service Consent Form  ·  헤엄 버전</p>
+    <p class="lead">아래 <b>빈칸을 그대로 눌러</b> 입력하고, 고객 서명을 받은 뒤 <b>PDF로 저장</b>하면 됩니다.
+      저장된 PDF는 서버에 전송되지 않고 이 기기 안에서만 만들어집니다.</p>
+    <div class="steps">
+      <span>① 매장 설정</span><span>② 빈칸 입력</span><span>③ 체크·서명</span><span>④ PDF 저장</span>
+    </div>
+  </header>
+
+  <div class="kakao only-app" id="kakaoBar">
+    카카오톡 안에서 열린 화면입니다. PDF 저장이 안 되면 오른쪽 위 <b>⋮</b> → <b>다른 브라우저로 열기</b>로 이동한 뒤 다시 시도해 주세요.
+  </div>
+
+  <!-- 매장 기본 설정 & 전용 링크 -->
+  <section class="cfg" id="cfg">
+    <button type="button" class="cfg-head" id="cfgHead" aria-expanded="false" aria-controls="cfgBody">
+      <span class="ch-t">매장 기본 설정 &amp; 전용 링크 복사</span>
+      <span class="ch-s" id="cfgSum">입력 전</span>
+      <span class="ch-i" aria-hidden="true"></span>
+    </button>
+    <div class="cfg-body" id="cfgBody" hidden>
+      <div class="cfg-grid">
+        <label class="fld">
+          <span class="lb">매장명</span>
+          <input id="iShop" type="text" autocomplete="organization" placeholder="예) 색담헤드스파 고잔신도시점">
+        </label>
+        <label class="fld">
+          <span class="lb">담당 디자이너</span>
+          <input id="iDesigner" type="text" autocomplete="name" placeholder="예) 김헤엄">
+        </label>
+      </div>
+      <button type="button" class="btn link" id="btnLink">우리 매장 전용 링크 복사</button>
+      <p class="hint">이 링크를 매장 태블릿 즐겨찾기에 저장해 두면, 열 때마다 매장명·디자이너가 자동으로 채워집니다. 고객에게 보내도 같은 방식으로 열립니다.</p>
+      <div class="link-view" id="linkView" hidden>
+        <input id="iLink" type="text" readonly aria-label="매장 전용 링크">
+        <a id="aLink" href="#" target="_blank" rel="noopener">링크 열어보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 동의서 본문 ================= -->
+  <main class="paper" id="paper">
+
+    <div class="p-title">
+      <h2>시술 동의서</h2>
+      <p class="p-sub">Service Consent Form  ·  헤엄 버전</p>
+    </div>
+
+    <p class="intro">이 동의서는 디자이너가 권장하지 않는데도 고객이 “그래도 해달라”고 요청해서 진행하는 시술에 대한 것입니다. 위험 고지와 고객 요청을 서면으로 남깁니다.</p>
+
+    <!-- 기본 정보 -->
+    <table class="info">
+      <colgroup><col class="c1"><col class="c2"><col class="c1"><col class="c2"></colgroup>
+      <tbody>
+        <tr>
+          <th>매장명</th>
+          <td><span class="fill" contenteditable="true" role="textbox" aria-label="매장명" data-k="shop" data-ph="매장명"></span></td>
+          <th>작성일자</th>
+          <td class="cell-date"><input id="iDate" type="date" aria-label="작성일자"></td>
+        </tr>
+        <tr>
+          <th>담당 디자이너</th>
+          <td><span class="fill" contenteditable="true" role="textbox" aria-label="담당 디자이너" data-k="designer" data-ph="이름"></span></td>
+          <th>고객명 / 연락처</th>
+          <td><span class="fill" contenteditable="true" role="textbox" aria-label="고객명과 연락처" data-k="customer" data-ph="홍길동 / 010-0000-0000"></span></td>
+        </tr>
+        <tr>
+          <th>시술 항목</th>
+          <td><span class="fill" contenteditable="true" role="textbox" aria-label="시술 항목" data-k="service" data-ph="예) 염색 + 펌"></span></td>
+          <th>모발·두피 상태</th>
+          <td><span class="fill" contenteditable="true" role="textbox" aria-label="모발·두피 상태" data-k="hair" data-ph="예) 손상 3도, 두피 건조"></span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 1 -->
+    <section class="sec">
+      <h3><i>1.</i> 시술 전 상태 확인 <span class="who">(디자이너 체크)</span></h3>
+      <div class="checks">
+        <button type="button" class="cb" data-k="c1_0" aria-pressed="false"><i class="bx" aria-hidden="true"></i><span>모발 손상 있음 (끊어짐·갈라짐·탄력 저하)</span></button>
+        <button type="button" class="cb" data-k="c1_1" aria-pressed="false"><i class="bx" aria-hidden="true"></i><span>두피 트러블 있음 (발적·가려움·진물·상처)</span></button>
+        <button type="button" class="cb wide" data-k="c1_2" aria-pressed="false"><i class="bx" aria-hidden="true"></i><span>알레르기 / 피부질환 있음:&nbsp;<span class="fill inline" contenteditable="true" role="textbox" aria-label="알레르기·피부질환 내용" data-k="allergy" data-ph="내용"></span></span></button>
+        <button type="button" class="cb" data-k="c1_3" aria-pressed="false"><i class="bx" aria-hidden="true"></i><span>최근 2주 내 염색·펌·탈색 있음</span></button>
+      </div>
+      <div class="line-memo">
+        <span class="ml">상태 메모:</span>
+        <span class="fill grow" contenteditable="true" role="textbox" aria-label="상태 메모" data-k="memo" data-ph="두피·모발 상태 특이사항"></span>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="sec">
+      <h3><i>2.</i> 시술 내용 확인</h3>
+      <div class="row2">
+        <div class="cell"><span class="cl">희망 시술:</span><span class="fill grow" contenteditable="true" role="textbox" aria-label="희망 시술" data-k="hope" data-ph="예) 8레벨 탈색 후 애쉬브라운"></span></div>
+        <div class="cell"><span class="cl">예상 결과:</span><span class="fill grow" contenteditable="true" role="textbox" aria-label="예상 결과" data-k="expected" data-ph="예) 밝은 애쉬 톤"></span></div>
+      </div>
+      <div class="line-memo">
+        <span class="ml">한계:</span>
+        <span class="fill grow" contenteditable="true" role="textbox" aria-label="한계" data-k="limit" data-ph="예) 흑발→밝은 톤은 1회로 불가, 2~3회 단계적으로만 가능."></span>
+      </div>
+      <div class="checks">
+        <button type="button" class="cb" data-k="limitOk" aria-pressed="false"><i class="bx" aria-hidden="true"></i><span>한계 설명 확인함</span></button>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="sec">
+      <h3><i>3.</i> 사전 설명 및 고객 요청 확인</h3>
+      <p class="body">본인(고객)은 담당 디자이너로부터 현재 모발·두피 상태 진단 결과와 희망 시술 시 예상되는 위험 요소 및 결과에 대해 사전에 충분한 설명을 들었습니다. 디자이너가 현재 모발 상태를 고려할 때 해당 시술이 어렵거나 손상 위험이 있어 권장하기 어렵다고 명확히 고지하였음에도, 본인은 이를 충분히 이해한 상태에서 본인의 의사로 시술 진행을 요청하였으며, 이에 따라 시술이 진행됨을 확인합니다.</p>
+      <div class="choice" role="radiogroup" aria-label="고객 요청 시술 확인">
+        <span class="cl">고객 요청 시술 확인:</span>
+        <div class="choice-list">
+          <button type="button" class="cb radio" role="radio" aria-checked="false" data-k="req" data-v="requested"><i class="bx" aria-hidden="true"></i><span>본 시술은 담당 디자이너가 권장하지 않음에도 고객의 요청으로 진행합니다.</span></button>
+          <button type="button" class="cb radio" role="radio" aria-checked="false" data-k="req" data-v="normal"><i class="bx" aria-hidden="true"></i><span>일반 시술입니다.</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="sec">
+      <h3><i>4.</i> 발생 가능한 부작용 안내 <span class="who">(해당 항목 체크)</span></h3>
+      <div class="checks">
+        <button type="button" class="cb wide" data-k="fx_0" aria-pressed="false"><i class="bx" aria-hidden="true"></i><span><b>펌 / 매직</b>: 컬·웨이브 손상 및 풀림, 모발 끊어짐·갈라짐·녹는 현상, 원하는 컬이 나오지 않는 경우</span></button>
+        <button type="button" class="cb wide" data-k="fx_1" aria-pressed="false"><i class="bx" aria-hidden="true"></i><span><b>염색 / 탈색</b>: 두피 트러블(발적, 가려움, 진물), 색 얼룩짐, 원하는 색상과 차이, 모발 손상</span></button>
+        <button type="button" class="cb wide" data-k="fx_2" aria-pressed="false"><i class="bx" aria-hidden="true"></i><span><b>기타</b>:&nbsp;<span class="fill inline" contenteditable="true" role="textbox" aria-label="기타 부작용" data-k="other" data-ph="내용"></span></span></button>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="sec">
+      <h3><i>5.</i> AS 안내</h3>
+      <p class="body">본 시술은 디자이너가 권장하지 않았음에도 고객 요청으로 진행하는 시술입니다. 사전에 고지한 위험이 현실화된 경우 무료 재시술·환불 대상이 아닙니다. 일반 시술의 AS는 매장 별도 규정에 따릅니다.</p>
+    </section>
+
+    <!-- 6 -->
+    <section class="sec">
+      <h3><i>6.</i> 동의 사항</h3>
+      <p class="body">본인은 위 1~4항의 설명을 충분히 이해하였으며, 디자이너의 권고와 다르게 본인의 의사로 시술을 요청·진행하였음을 확인합니다. 이에 따라 시술 이후 발생할 수 있는 컬·웨이브 불만족, 모발 손상, 두피 트러블 등 결과에 대하여, 권고와 다르게 진행한 범위 내에서는 디자이너 및 매장에 A/S·환불·손해배상을 요구하지 않는 것에 동의합니다. 단, 신체 피해와 매장의 고의·중과실은 제외합니다.</p>
+      <div class="agree-box">
+        <button type="button" class="cb strong" data-k="agree" aria-pressed="false"><i class="bx" aria-hidden="true"></i><span>위 1~6항의 안내를 모두 읽고 이해하였으며, 이에 동의합니다. <em>(고객 확인)</em></span></button>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="sec">
+      <h3><i>7.</i> 개인정보 수집·이용 및 사진 촬영 동의 <span class="who">(선택)</span></h3>
+
+      <div class="pv">
+        <div class="pv-opt" role="radiogroup" aria-label="개인정보 수집·이용 동의">
+          <button type="button" class="cb radio" role="radio" aria-checked="false" data-k="p1" data-v="agree"><i class="bx" aria-hidden="true"></i><span>동의함</span></button>
+          <button type="button" class="cb radio" role="radio" aria-checked="false" data-k="p1" data-v="disagree"><i class="bx" aria-hidden="true"></i><span>동의하지 않음</span></button>
+        </div>
+        <p class="pv-t">예약·시술 안내 및 AS 연락을 위해 이름·연락처를 수집·이용하는 것에 동의합니다. 보유 기간은 시술일로부터 1년이며, 고객 요청 시 삭제합니다.</p>
+      </div>
+
+      <div class="pv">
+        <div class="pv-opt" role="radiogroup" aria-label="사진 촬영 및 포트폴리오 활용 동의">
+          <button type="button" class="cb radio" role="radio" aria-checked="false" data-k="p2" data-v="agree"><i class="bx" aria-hidden="true"></i><span>동의함</span></button>
+          <button type="button" class="cb radio" role="radio" aria-checked="false" data-k="p2" data-v="disagree"><i class="bx" aria-hidden="true"></i><span>동의하지 않음</span></button>
+        </div>
+        <p class="pv-t">시술 전·후 사진 촬영 및 매장 포트폴리오 활용에 동의합니다. 얼굴이 식별되는 사진은 별도 동의 없이 사용하지 않습니다.</p>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section class="sec">
+      <h3><i>8.</i> 서명</h3>
+      <div class="sig-grid">
+        <div class="sig-card designer">
+          <div class="sc-head">디자이너</div>
+          <label class="sc-name"><span>성명</span><input id="iDname" type="text" autocomplete="name" placeholder="디자이너 성명"></label>
+          <div class="pad-box">
+            <canvas id="padD" aria-label="디자이너 서명 패드"></canvas>
+            <span class="pad-ph">서명 / 인</span>
+            <button type="button" class="pad-clr" data-clr="D">지우기</button>
+          </div>
+          <div class="sc-note">선택 사항</div>
+        </div>
+        <div class="sig-card customer">
+          <div class="sc-head">고객</div>
+          <label class="sc-name"><span>성명</span><input id="iCname" type="text" autocomplete="name" placeholder="고객 성명"></label>
+          <div class="pad-box">
+            <canvas id="padC" aria-label="고객 서명 패드"></canvas>
+            <span class="pad-ph">서명 / 인</span>
+            <button type="button" class="pad-clr" data-clr="C">지우기</button>
+          </div>
+          <div class="sc-note req">필수</div>
+        </div>
+      </div>
+      <div class="sig-bottom">
+        <div class="sb-date"><span class="cl">날짜</span><input id="iSdate" type="date" aria-label="서명 날짜"></div>
+        <div class="sb-keep"><span class="cl">보관</span><span>2부 작성, 디자이너·고객 각 1부씩 보관</span></div>
+      </div>
+    </section>
+
+    <p class="footnote">※ 본 양식은 실무 안내용 서식이며 법률 자문이 아닙니다. 분쟁 시 1372 소비자상담센터·한국소비자원 또는 변호사 상담을 이용하세요. “어떠한 책임도 묻지 않는다”는 문구만으로 모든 책임이 면책되지 않으며, 특히 신체 피해는 별도로 판단됩니다.</p>
+
+    <p class="privacy-note">🔒 입력한 내용과 서명은 서버로 전송·저장되지 않습니다. PDF는 이 브라우저 안에서 만들어지며, 기기에 저장한 파일만 남습니다.</p>
+  </main>
+
+  <div class="err" id="errBox" role="alert" hidden></div>
+
+  <!-- 완료 화면 -->
+  <section class="done" id="doneCard" hidden>
+    <div class="dn-top"><span class="dn-ico">✓</span><div><b>PDF가 만들어졌습니다</b><span class="dn-file" id="doneFile"></span></div></div>
+    <p class="dn-stamp" id="doneStamp"></p>
+    <div class="dn-btns">
+      <button type="button" class="btn primary" id="btnResave">PDF 다시 저장</button>
+      <button type="button" class="btn" id="btnOpen">새 창에서 열기</button>
+      <button type="button" class="btn" id="btnPrint">인쇄로 저장</button>
+    </div>
+    <button type="button" class="btn ghost" id="btnNext">다음 고객 받기 (입력 지우기)</button>
+  </section>
+
+</div><!-- /wrap -->
+
+<!-- 하단 고정 바 -->
+<div class="bar" id="bar">
+  <div class="bar-in">
+    <div class="bar-i">
+      <b id="barName">고객명 미입력</b>
+      <span id="barState">고객 서명을 받아 주세요</span>
+    </div>
+    <button type="button" class="btn primary go" id="btnGen">PDF로 저장</button>
+  </div>
+</div>
+
+<div class="prog" id="prog" hidden>
+  <div class="prog-in">
+    <p id="progT">PDF 준비 중…</p>
+    <div class="prog-b"><i id="progB"></i></div>
+  </div>
+</div>
+
+<!-- PDF 렌더링용 A4 페이지 컨테이너 (화면 밖) -->
+<div id="pdfHolder" aria-hidden="true"></div>
+
+<!-- 인쇄용 문서 -->
+<div id="printRoot" class="print-root" aria-hidden="true"></div>
+
+<script src="jspdf.umd.min.js"></script>
+<script src="html2canvas.min.js"></script>
+<script src="app.js?v=20261205a"></script>
+</body>
+</html>
