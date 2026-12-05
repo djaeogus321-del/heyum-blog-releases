@@ -70,6 +70,7 @@
 
     C.articles.forEach(function (a) { h += artHtml(a); });
 
+    h += '<div class="sign-block">';
     h += '<p class="closing clause">' + esc(C.closing) + '</p>';
     h += '<div class="date-line">2026년 12월 <span class="fill-line" data-fill="day">5</span>일</div>';
 
@@ -87,6 +88,7 @@
       '<tr><th>연락처</th><td><span data-fill="phone"></span></td></tr>' +
       '<tr><th>주소</th><td><span data-fill="addr"></span></td></tr>' +
       '</table></div>' +
+      '</div>' +
       '</div>';
 
     docEl.innerHTML = h;
@@ -338,6 +340,7 @@
       sigCell.classList.add('has-sig');
       var im2 = document.createElement('img');
       im2.src = sig2;
+      im2.alt = '을 서명';
       sigCell.appendChild(im2);
     }
 
@@ -349,7 +352,8 @@
       '서명 완료 후 내용은 수정할 수 없습니다.<br>' +
       '서명 완료 일시 : ' + esc(stamp) + '<br>' +
       '계약기간 : ' + esc(PS) + ' ~ ' + esc(PE);
-    clone.appendChild(note);
+    var sb = clone.querySelector('.sign-block');
+    if (sb) sb.appendChild(note); else clone.appendChild(note);
     return clone;
   }
 
