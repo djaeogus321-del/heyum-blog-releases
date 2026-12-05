@@ -132,6 +132,7 @@
   Pad.prototype.mark = function () {
     this.dirty = true;
     this.box.classList.add('dirty');
+    if (this.onChange) this.onChange();
   };
   Pad.prototype.bind = function () {
     var self = this;
@@ -158,7 +159,10 @@
       self.ctx.stroke();
       self.last = p;
     });
-    function end() { self.drawing = false; }
+    function end() {
+      self.drawing = false;
+      if (self.onChange) self.onChange();
+    }
     cv.addEventListener('pointerup', end);
     cv.addEventListener('pointercancel', end);
     cv.addEventListener('pointerleave', function (e) {
