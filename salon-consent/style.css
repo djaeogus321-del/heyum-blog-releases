@@ -92,7 +92,7 @@ table.info col.c1{width:23%}
 table.info col.c2{width:27%}
 table.info td{padding:4px 8px}
 table.info td.cell-date{padding:0 4px}
-table.info input[type="date"]{width:100%;border:0;background:none;font:inherit;font-size:14px;color:var(--ink);
+table.info input[type="date"]{width:100%;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);
   padding:8px 2px;min-height:36px}
 table.info input[type="date"]:focus{outline:none;background:var(--accent-soft);border-radius:6px}
 @media (max-width:560px){
@@ -143,12 +143,12 @@ table.info input[type="date"]:focus{outline:none;background:var(--accent-soft);b
 .cell{display:flex;align-items:flex-end;gap:6px;min-width:0}
 
 .fill{display:inline-block;min-width:70px;border-bottom:1px dashed #c3bcae;padding:1px 3px 2px;outline:none;
-  font-size:13.5px;color:var(--ink);line-height:1.45;word-break:break-word;cursor:text}
+  font-size:15px;color:var(--ink);line-height:1.45;word-break:break-word;cursor:text}
 .fill.grow{flex:1 1 120px;min-width:90px}
 .fill.inline{min-width:66px;vertical-align:baseline}
 .fill:focus{background:var(--accent-soft);border-bottom-color:var(--accent)}
 .fill:empty::before{content:attr(data-ph);color:#b7b0a3;font-weight:400}
-table.info .fill{display:block;min-width:0;border-bottom:0;padding:8px 2px;font-size:14px}
+table.info .fill{display:block;min-width:0;border-bottom:0;padding:8px 2px;font-size:15.5px}
 table.info .fill:empty::before{color:#c0baad;font-size:13px}
 
 /* 3항 선택 */
@@ -171,7 +171,7 @@ table.info .fill:empty::before{color:#c0baad;font-size:13px}
 .sc-head{font-size:12px;font-weight:800;color:var(--accent-d);letter-spacing:.02em}
 .sc-name{display:flex;align-items:center;gap:6px;margin:7px 0 8px}
 .sc-name span{font-size:12.5px;color:var(--ink-2);flex:none}
-.sc-name input{flex:1 1 auto;min-width:0;font:inherit;font-size:15px;padding:7px 8px;border:1px solid var(--line-2);
+.sc-name input{flex:1 1 auto;min-width:0;font:inherit;font-size:16px;padding:7px 8px;border:1px solid var(--line-2);
   border-radius:8px;background:#fff}
 .sc-name input:focus{outline:2px solid var(--accent);outline-offset:-1px}
 .pad-box{position:relative;border:1px dashed #c3bcae;border-radius:10px;background:#fff;height:132px;overflow:hidden}
@@ -186,7 +186,7 @@ table.info .fill:empty::before{color:#c0baad;font-size:13px}
 .sig-bottom{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:12px;align-items:center}
 @media (max-width:560px){.sig-bottom{grid-template-columns:1fr}}
 .sb-date{display:flex;align-items:center;gap:7px}
-.sb-date input{font:inherit;font-size:14px;padding:8px 9px;border:1px solid var(--line-2);border-radius:9px;background:#fff}
+.sb-date input{font:inherit;font-size:16px;padding:8px 9px;border:1px solid var(--line-2);border-radius:9px;background:#fff}
 .sb-date input:focus{outline:2px solid var(--accent);outline-offset:-1px}
 .sb-keep{display:flex;align-items:baseline;gap:7px;font-size:12.5px;color:var(--ink-2)}
 .footnote{margin:16px 0 0;padding-top:12px;border-top:1px solid #ece9e2;font-size:11px;line-height:1.6;color:#8b8d92;
