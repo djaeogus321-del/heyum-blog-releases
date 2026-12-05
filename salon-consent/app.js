@@ -639,7 +639,18 @@
       p.style.height = '';
       root.appendChild(p);
     });
-    setTimeout(function () { window.print(); }, 60);
+    /* 인쇄로 저장할 때 파일 이름이 문서 이름이 되도록 */
+    var prevTitle = document.title;
+    var nm = S.shop ? safeName(S.shop) + '_' : '';
+    document.title = nm + '시술동의서_' + (safeName(S.cName || S.customer) || '고객');
+    window.addEventListener('afterprint', function restore() {
+      document.title = prevTitle;
+      window.removeEventListener('afterprint', restore);
+    });
+    setTimeout(function () {
+      window.print();
+      setTimeout(function () { document.title = prevTitle; }, 1500);
+    }, 60);
   }
 
   /* ---------------- 다음 고객 ---------------- */
