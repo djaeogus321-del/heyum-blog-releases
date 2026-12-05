@@ -1,0 +1,206 @@
+/* 색담 업무위탁계약서 전자서명 — 화면/PDF 공용 스타일 */
+:root{
+  --ink:#14161a;
+  --sub:#5c626d;
+  --line:#dfe3e8;
+  --brand:#111318;
+  --accent:#b08a4f;
+  --bg:#f4f5f7;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:#fff;
+  color:var(--ink);
+  font-family:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR","Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%;
+  word-break:keep-all;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 0 48px}
+
+/* ---------- 상단 ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:saturate(180%) blur(8px);
+  border-bottom:1px solid var(--line);
+  padding:10px 16px;
+  display:flex;align-items:center;gap:10px;
+}
+.topbar .tb-title{font-size:14px;font-weight:700;letter-spacing:-.01em}
+.topbar .tb-period{margin-left:auto;font-size:11.5px;color:#fff;background:var(--brand);border-radius:999px;padding:4px 9px;white-space:nowrap}
+.hero{padding:20px 18px 6px}
+.hero h1{margin:0;font-size:21px;letter-spacing:-.02em}
+.hero p{margin:8px 0 0;font-size:13px;color:var(--sub);line-height:1.6}
+.steps{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.steps span{font-size:11.5px;color:#3b414b;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+.notice-bar{margin:14px 18px 0;background:#fff8e8;border:1px solid #f0dfb6;color:#6b5320;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.55}
+.notice-bar.only-app{display:none}
+body.inapp .notice-bar.only-app{display:block}
+
+/* ---------- 계약서 본문(화면 + PDF 공용) ---------- */
+.doc{
+  padding:22px 18px 8px;
+  font-size:15px;line-height:1.9;color:var(--ink);
+}
+.doc p{margin:0 0 10px}
+.doc-title{
+  margin:0 0 18px;text-align:center;font-size:22px;letter-spacing:.32em;
+  font-weight:800;
+}
+.doc .lead{font-size:15px;line-height:1.9}
+.doc .next{text-align:center;font-weight:700;letter-spacing:.2em;margin:14px 0 12px}
+.doc .clause p{margin:0 0 8px}
+.fill-name{
+  display:inline-block;min-width:6.2em;border-bottom:1px solid #333;
+  text-align:center;font-weight:700;
+}
+.fill-line{display:inline-block;min-width:4em;border-bottom:1px solid #333;text-align:center;font-weight:700}
+
+/* 확인인 서명 영역 */
+.confirm-line{margin:16px 0 20px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fbfbfc}
+.confirm-line .cl-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:14px}
+.confirm-line .cl-top b{font-weight:700}
+.confirm-line .cl-top .muted{color:var(--sub);font-size:12.5px}
+.pad-box{margin-top:10px;position:relative;border:1.5px dashed #b9c0ca;border-radius:10px;background:#fff;overflow:hidden}
+.pad-box canvas{display:block;width:100%;height:110px;touch-action:none;cursor:crosshair}
+.pad-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#a7aeb9;font-size:12.5px;pointer-events:none}
+.pad-box.dirty .pad-ph{display:none}
+.pad-foot{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.pad-foot .cap{font-size:11.5px;color:var(--sub)}
+.clr{border:1px solid var(--line);background:#fff;color:#3b414b;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600}
+.clr:active{background:#f1f2f4}
+
+/* 조문 */
+.art{margin:0 0 16px}
+.art-h{
+  font-size:15px;font-weight:800;margin:16px 0 8px;letter-spacing:-.01em;
+  padding-bottom:5px;border-bottom:1px solid #eceef1;
+}
+.art-h .art-no{color:var(--brand)}
+.items{margin:0}
+.item{display:flex;gap:.45em;margin:0 0 6px}
+.item .n{flex:none;min-width:1.35em;font-weight:700;color:#2b303a}
+.item.plain .t{text-indent:1.35em}
+.item.sub{padding-left:1.1em;font-size:14.5px}
+.item.sub .n{min-width:2.2em;text-align:left;font-weight:600;color:#4a505b}
+.item .t{flex:1 1 auto}
+
+/* 마무리 / 당사자 표 */
+.doc .closing{margin-top:22px}
+.doc .date-line{text-align:center;font-size:15px;font-weight:700;margin:22px 0 18px}
+.party-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+.party{border:1px solid #d8dce2;border-radius:8px;overflow:hidden}
+.party h3{margin:0;font-size:12.5px;background:#f3f4f6;padding:6px 10px;font-weight:800;letter-spacing:.04em;color:#2b303a;border-bottom:1px solid #e3e6ea}
+.party table{width:100%;border-collapse:collapse;font-size:13px}
+.party th,.party td{border-bottom:1px solid #eceef1;padding:6px 9px;text-align:left;vertical-align:top}
+.party tr:last-child th,.party tr:last-child td{border-bottom:0}
+.party th{width:5.6em;color:#5c626d;font-weight:600;background:#fafbfc;white-space:nowrap}
+.party td{font-weight:600}
+.party td .sig-preview{min-height:52px;display:flex;align-items:center}
+.party td .sig-preview img{max-width:100%;max-height:52px}
+
+/* ---------- 입력 폼 ---------- */
+.form-card{
+  margin:26px 18px 0;border:1px solid var(--line);border-radius:14px;
+  padding:18px 16px 20px;background:#fff;box-shadow:0 1px 2px rgba(16,20,28,.04);
+}
+.form-card h2{margin:0 0 4px;font-size:15.5px;letter-spacing:-.01em}
+.form-card p.desc{margin:0 0 14px;font-size:12px;color:var(--sub);line-height:1.55}
+.field{margin-bottom:11px}
+.field label{display:block;font-size:12.5px;font-weight:700;color:#333944;margin-bottom:5px}
+.field label .req{color:#c0392b;margin-left:2px}
+.field input{
+  width:100%;border:1px solid #d3d8df;border-radius:10px;background:#fff;
+  padding:12px 12px;font-size:16px;color:var(--ink);font-family:inherit;
+  appearance:none;
+}
+.field input:focus{outline:none;border-color:#111318;box-shadow:0 0 0 3px rgba(17,19,24,.08)}
+.field .err{display:none;color:#c0392b;font-size:11.5px;margin-top:4px}
+.field.bad input{border-color:#e08080;background:#fffafa}
+.field.bad .err{display:block}
+.field .sub{font-size:11px;color:#8a919c;margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sig-sec{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.btn-primary{
+  display:block;width:100%;margin-top:16px;border:0;border-radius:12px;
+  background:var(--brand);color:#fff;font-size:16px;font-weight:800;letter-spacing:-.01em;
+  padding:16px 14px;font-family:inherit;
+}
+.btn-primary:disabled{opacity:.55}
+.btn-primary:active{transform:translateY(1px)}
+.hint{font-size:11.5px;color:var(--sub);line-height:1.6;margin:10px 0 0}
+.hint b{color:#333944}
+.progress{display:none;margin-top:12px;font-size:12.5px;color:#333944}
+.progress.on{display:block}
+.bar{height:6px;border-radius:999px;background:#e9ebef;overflow:hidden;margin-top:7px}
+.bar i{display:block;height:100%;width:0;background:var(--brand);transition:width .2s}
+
+/* 완료 화면 */
+.done-card{display:none;margin:26px 18px 0;border:1px solid #cfe3d4;background:#f5fbf6;border-radius:14px;padding:18px 16px}
+.done-card.on{display:block}
+.done-card h2{margin:0 0 6px;font-size:16.5px}
+.done-card p{margin:0 0 10px;font-size:12.5px;color:#3b4a3f;line-height:1.6}
+.done-card .stamp{font-size:12.5px;color:#2f4436;background:#e7f3ea;border-radius:8px;padding:8px 10px;margin-bottom:12px}
+.btn-ghost{
+  display:inline-block;border:1px solid #b9c9bd;background:#fff;color:#26402f;
+  border-radius:10px;padding:11px 14px;font-size:13.5px;font-weight:700;margin:0 6px 8px 0;font-family:inherit;
+}
+.btn-ghost.solid{background:#1f3a29;border-color:#1f3a29;color:#fff}
+
+/* PDF 전용 오프스크린 홀더 */
+#pdfHolder{position:absolute;left:0;top:0;z-index:-1;width:794px;background:#fff}
+#pdfHolder .pdf-page{
+  position:relative;width:794px;display:block;background:#fff;overflow:hidden;
+  font-family:"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR","Helvetica Neue",Arial,sans-serif;
+  color:#111;word-break:keep-all;
+}
+#pdfHolder .pdf-content{position:absolute;left:56px;right:56px;top:54px;bottom:46px;overflow:hidden}
+#pdfHolder .pdf-head{
+  position:absolute;left:56px;right:56px;top:20px;padding-bottom:6px;border-bottom:1px solid #d9dde3;
+  display:flex;align-items:baseline;
+}
+#pdfHolder .pdf-head .h-l{font-size:11px;font-weight:800;letter-spacing:.28em;color:#111}
+#pdfHolder .pdf-head .h-r{margin-left:auto;font-size:9.5px;color:#7a828e;letter-spacing:.02em}
+#pdfHolder .pdf-foot{
+  position:absolute;left:56px;right:56px;bottom:18px;padding-top:6px;border-top:1px solid #e6e9ee;
+  display:flex;align-items:baseline;font-size:9px;color:#828a96;letter-spacing:.01em;
+}
+#pdfHolder .pdf-foot .f-r{margin-left:auto}
+#pdfHolder .doc{padding:0;font-size:13.5px;line-height:1.78;color:#111}
+#pdfHolder .doc-title{font-size:19px;letter-spacing:.3em;margin:0 0 16px}
+#pdfHolder .doc p{margin:0 0 8px}
+#pdfHolder .doc .next{margin:10px 0 8px;font-size:12.5px}
+#pdfHolder .art{margin:0 0 12px}
+#pdfHolder .art-h{font-size:13.5px;margin:12px 0 6px;padding-bottom:4px;border-bottom:1px solid #e9ecf0}
+#pdfHolder .item{margin:0 0 4px;font-size:13.5px}
+#pdfHolder .item.sub{font-size:13px}
+#pdfHolder .item .n{min-width:1.3em}
+#pdfHolder .item.plain .t{text-indent:1.3em}
+#pdfHolder .confirm-line{border:1px solid #dfe3e8;border-radius:8px;padding:9px 11px;margin:12px 0 14px}
+#pdfHolder .confirm-line .cl-top{font-size:12.5px}
+#pdfHolder .sig-img{display:inline-block;vertical-align:middle;margin-left:6px}
+#pdfHolder .sig-img img{height:56px;display:block}
+#pdfHolder .closing{margin-top:16px}
+#pdfHolder .date-line{margin:16px 0 14px;font-size:13.5px}
+#pdfHolder .party-grid{gap:8px}
+#pdfHolder .party th,#pdfHolder .party td{font-size:11.5px;padding:5px 8px}
+#pdfHolder .party th{width:5.2em}
+#pdfHolder .footer-note{
+  margin-top:18px;border-top:1px solid #d9dde3;padding-top:10px;font-size:10px;color:#5c626d;line-height:1.6;
+}
+#pdfHolder .footer-note b{color:#111}
+
+@media (max-width:400px){
+  .doc{font-size:14.5px}
+  .item.sub{font-size:14px}
+  .party-grid{grid-template-columns:1fr}
+}
+
+/* 인쇄(대체 경로) */
+@media print{
+  .topbar,.notice-bar,.hero .steps,.form-card,#doneCard,.pad-box,.clr,.progress{display:none !important}
+  .doc{padding:0;font-size:11pt}
+  .wrap{max-width:none}
+  @page{size:A4;margin:14mm}
+}

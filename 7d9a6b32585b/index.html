@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#111318">
+<title>색담 업무위탁계약서 · 전자서명</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <span class="tb-title">색담 업무위탁계약서</span>
+    <span class="tb-period">2026.11.20 ~ 2027.11.20</span>
+  </div>
+
+  <div class="hero">
+    <h1>업무위탁계약서 전자서명</h1>
+    <p>계약자 본인 전용 링크입니다. 내용을 확인하신 뒤 <b>① 확인인 서명 → ② 인적사항 입력 → ③ 최종 서명</b> 순서로 진행해 주세요.</p>
+    <div class="steps"><span>① 확인인 서명</span><span>② 인적사항 입력</span><span>③ 최종 서명</span><span>④ PDF 저장</span></div>
+  </div>
+
+  <div class="notice-bar">
+    링크를 다른 사람과 공유하지 마세요. 입력하신 인적사항은 서버에 저장되지 않고, PDF 저장 시점에 이 기기 안에서만 계약서에 반영됩니다.
+  </div>
+  <div class="notice-bar only-app">
+    카카오톡 안에서 열린 화면입니다. PDF가 저장되지 않으면 우측 상단 <b>⋮</b> → <b>다른 브라우저로 열기</b>로 이동한 뒤 다시 시도해 주세요.
+  </div>
+
+  <!-- 계약서 전문 -->
+  <article class="doc" id="doc"></article>
+
+  <!-- 乙 인적사항 · 최종 서명 -->
+  <section class="form-card" id="signForm">
+    <h2>乙 인적사항 입력</h2>
+    <p class="desc">입력한 성명은 계약서 첫 문장과 하단 당사자란에 바로 반영됩니다.</p>
+
+    <div class="field" data-key="name">
+      <label for="fName">성명<span class="req">*</span></label>
+      <input id="fName" type="text" inputmode="text" autocomplete="name" placeholder="예) 홍길동">
+      <div class="err">성명을 입력해 주세요.</div>
+    </div>
+
+    <div class="field" data-key="birth">
+      <label for="fBirth">생년월일<span class="req">*</span></label>
+      <input id="fBirth" type="date" autocomplete="bday" min="1940-01-01" max="2010-12-31">
+      <div class="err">생년월일을 선택해 주세요.</div>
+    </div>
+
+    <div class="field" data-key="phone">
+      <label for="fPhone">연락처<span class="req">*</span></label>
+      <input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
+      <div class="err">연락처를 정확히 입력해 주세요.</div>
+    </div>
+
+    <div class="field" data-key="addr">
+      <label for="fAddr">주소<span class="req">*</span></label>
+      <input id="fAddr" type="text" autocomplete="street-address" placeholder="예) 서울특별시 중구 황학동 000-00, 000호">
+      <div class="err">주소를 입력해 주세요.</div>
+    </div>
+
+    <div class="field" data-key="day">
+      <label for="fDay">계약일 (2026년 12월)<span class="req">*</span></label>
+      <input id="fDay" type="number" inputmode="numeric" min="1" max="31" step="1" value="5">
+      <div class="err">계약일(일)을 1~31 사이로 입력해 주세요.</div>
+      <div class="sub">비워두면 오늘 날짜로 표시됩니다. 계약서 하단 "2026년 12월 ○일"에 반영됩니다.</div>
+    </div>
+
+    <div class="sig-sec">
+      <h2>최종 서명</h2>
+      <p class="desc">계약 내용을 모두 확인하신 뒤 아래 칸에 서명해 주세요.</p>
+      <div class="pad-box" data-padbox="2">
+        <canvas id="pad2" aria-label="최종 서명"></canvas>
+        <div class="pad-ph">서명</div>
+      </div>
+      <div class="pad-foot">
+        <span class="cap">서명 후 "서명 완료" 버튼을 눌러 주세요.</span>
+        <button type="button" class="clr" data-clr="2">지우기</button>
+      </div>
+    </div>
+
+    <button type="button" class="btn-primary" id="btnSubmit">서명 완료 및 계약서 PDF 저장</button>
+    <div class="progress" id="progress"><span class="pt">PDF 준비 중…</span><div class="bar"><i></i></div></div>
+    <p class="hint">
+      PDF는 인적사항·두 곳의 서명·서명 완료 시각이 모두 포함된 <b>읽기 전용 A4 문서</b>로 저장됩니다.<br>
+      저장 파일명 : <b>색담_업무위탁계약서_성명.pdf</b>
+    </p>
+  </section>
+
+  <!-- 완료 -->
+  <section class="done-card" id="doneCard">
+    <h2>서명이 완료되었습니다</h2>
+    <div class="stamp" id="doneStamp">서명 완료 일시 : -</div>
+    <p id="doneFile">-</p>
+    <p>PDF가 자동으로 저장되지 않았다면 아래 버튼을 눌러 다시 저장해 주세요.</p>
+    <button type="button" class="btn-ghost solid" id="btnResave">PDF 다시 저장</button>
+    <button type="button" class="btn-ghost" id="btnOpen">PDF 새 창에서 열기</button>
+    <button type="button" class="btn-ghost" id="btnPrint">인쇄로 저장</button>
+    <p class="hint">
+      <b>PDF가 열리지 않을 때</b> — 카카오톡·인스타 등 앱 안에서 열었다면 우측 상단 <b>⋮</b> → <b>다른 브라우저로 열기</b>로
+      크롬/사파리에서 다시 열고 저장해 주세요. 아이폰은 "새 창에서 열기" 후 공유 → 파일에 저장을 이용하시면 됩니다.
+    </p>
+  </section>
+
+  <p class="hint" style="text-align:center;margin:22px 18px 0">색담(신당점) · 계약자 전용 비공개 링크 · 무단 공유 금지</p>
+</div>
+
+<div id="pdfHolder" aria-hidden="true"></div>
+
+<script>window.CONTRACT_CONFIG = { periodStart: "2026년 11월 20일", periodEnd: "2027년 11월 20일", company: "색담(신당점)" };</script>
+<script src="../assets/html2canvas.min.js"></script>
+<script src="../assets/jspdf.umd.min.js"></script>
+<script src="../assets/contract-data.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

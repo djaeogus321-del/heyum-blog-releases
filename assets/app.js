@@ -1,0 +1,513 @@
+/* 색담 업무위탁계약서 — 전자서명 페이지 앱
+   - 계약서 전문 렌더링 / 乙 성명 실시간 반영
+   - 확인인(사전 협의) 서명 패드 + 최종 서명 패드
+   - 읽기 전용 A4 PDF 생성(로컬 번들 jsPDF + html2canvas, 외부 요청 없음)
+*/
+(function () {
+  'use strict';
+
+  var C = window.SAEKDAM_CONTRACT;
+  var CFG = window.CONTRACT_CONFIG || {};
+  var PS = CFG.periodStart || '2026년 11월 25일';
+  var PE = CFG.periodEnd || '2027년 11월 25일';
+  var COMPANY = CFG.company || '색담(신당점)';
+
+  /* ---------------- 유틸 ---------------- */
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function fmt(s) {
+    return esc(s)
+      .replace(/\{\{PS\}\}/g, esc(PS))
+      .replace(/\{\{PE\}\}/g, esc(PE))
+      .replace(/\{\{NAME\}\}/g, '<span class="fill-name" data-fill="name"></span>');
+  }
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function nowStamp() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' +
+      pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()) + ' (KST)';
+  }
+  function safeFileName(s) {
+    return String(s).replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '').slice(0, 20) || '서명자';
+  }
+
+  /* ---------------- 계약서 렌더링 ---------------- */
+  var docEl = document.getElementById('doc');
+
+  function artHtml(a) {
+    var h = '<section class="art" data-art="' + esc(a.no) + '">' +
+      '<h2 class="art-h"><span class="art-no">[제' + esc(a.no) + '조]</span> ' + esc(a.title) + '</h2><div class="items">';
+    a.items.forEach(function (it) {
+      var cls = 'item' + (it.sub ? ' sub' : '') + (it.n ? '' : ' plain');
+      h += '<p class="' + cls + '">' +
+        (it.n ? '<span class="n">' + esc(it.n) + '</span>' : '') +
+        '<span class="t">' + fmt(it.t) + '</span></p>';
+    });
+    return h + '</div></section>';
+  }
+
+  function renderDoc() {
+    var P = C.preamble;
+    var h = '';
+    h += '<h1 class="doc-title">업무위탁계약서</h1>';
+    h += '<p class="lead clause">' + fmt(P.lead) + '</p>';
+    h += '<p class="clause">' + esc(P.intro) + '</p>';
+    h += '<p class="next">' + esc(P.next) + '</p>';
+    h += '<p class="clause">' + esc(P.body) + '</p>';
+
+    /* 사전 협의 확인인 (서명 1) */
+    h += '<div class="confirm-line" data-keep="">' +
+      '<div class="cl-top"><b>확인인 : " 乙 "</b><span class="muted">(서명) — 아래 칸에 손가락으로 서명해 주세요</span></div>' +
+      '<div class="pad-box" data-padbox="1">' +
+      '<canvas id="pad1" aria-label="확인인 서명"></canvas>' +
+      '<div class="pad-ph">서명</div>' +
+      '</div>' +
+      '<div class="pad-foot"><span class="cap">위 &lt;다음&gt; 조항의 내용을 확인하였습니다.</span>' +
+      '<button type="button" class="clr" data-clr="1">지우기</button></div>' +
+      '</div>';
+
+    C.articles.forEach(function (a) { h += artHtml(a); });
+
+    h += '<p class="closing clause">' + esc(C.closing) + '</p>';
+    h += '<div class="date-line">2026년 12월 <span class="fill-line" data-fill="day">5</span>일</div>';
+
+    /* 甲 / 乙 표 */
+    h += '<div class="party-grid">' +
+      '<div class="party"><h3>甲 (위탁자)</h3><table>' +
+      '<tr><th>상호</th><td>' + esc(COMPANY) + '</td></tr>' +
+      '<tr><th>대표자</th><td>' + esc(C.partyA.ceo) + '</td></tr>' +
+      '<tr><th>소재지</th><td>' + esc(C.partyA.address) + '</td></tr>' +
+      '</table></div>' +
+      '<div class="party"><h3>乙 (수탁자)</h3><table>' +
+      '<tr><th>성명</th><td><span data-fill="name"></span></td></tr>' +
+      '<tr><th>서명</th><td><div class="sig-preview" data-sig="2"><img id="sigPreview2" alt="을 서명"></div></td></tr>' +
+      '<tr><th>생년월일</th><td><span data-fill="birth"></span></td></tr>' +
+      '<tr><th>연락처</th><td><span data-fill="phone"></span></td></tr>' +
+      '<tr><th>주소</th><td><span data-fill="addr"></span></td></tr>' +
+      '</table></div>' +
+      '</div>';
+
+    docEl.innerHTML = h;
+  }
+  renderDoc();
+
+  /* ---------------- 서명 패드 ---------------- */
+  function Pad(canvas) {
+    this.cv = canvas;
+    this.box = canvas.parentNode;
+    this.dirty = false;
+    this.drawing = false;
+    this.last = null;
+    this.ctx = canvas.getContext('2d');
+    this.bind();
+    this.resize();
+  }
+  Pad.prototype.resize = function () {
+    var cv = this.cv;
+    var r = cv.getBoundingClientRect();
+    if (!r.width) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 3);
+    var snapshot = this.dirty ? cv.toDataURL() : null;
+    cv.width = Math.round(r.width * dpr);
+    cv.height = Math.round(r.height * dpr);
+    var ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineWidth = 2.3;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#111318';
+    if (snapshot) {
+      var img = new Image();
+      var w = r.width, h = r.height;
+      img.onload = function () { ctx.drawImage(img, 0, 0, w, h); };
+      img.src = snapshot;
+    }
+  };
+  Pad.prototype.pos = function (e) {
+    var r = this.cv.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
+  Pad.prototype.mark = function () {
+    this.dirty = true;
+    this.box.classList.add('dirty');
+  };
+  Pad.prototype.bind = function () {
+    var self = this;
+    var cv = this.cv;
+    cv.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      self.drawing = true;
+      self.mark();
+      try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+      var p = self.pos(e);
+      self.last = p;
+      self.ctx.beginPath();
+      self.ctx.moveTo(p.x, p.y);
+      self.ctx.lineTo(p.x + 0.01, p.y + 0.01);
+      self.ctx.stroke();
+    });
+    cv.addEventListener('pointermove', function (e) {
+      if (!self.drawing) return;
+      e.preventDefault();
+      var p = self.pos(e);
+      self.ctx.beginPath();
+      self.ctx.moveTo(self.last.x, self.last.y);
+      self.ctx.lineTo(p.x, p.y);
+      self.ctx.stroke();
+      self.last = p;
+    });
+    function end() { self.drawing = false; }
+    cv.addEventListener('pointerup', end);
+    cv.addEventListener('pointercancel', end);
+    cv.addEventListener('pointerleave', function (e) {
+      if (self.drawing && e.pointerType === 'mouse') end();
+    });
+    /* 터치 기본 동작 차단(스크롤과 서명 충돌 방지) */
+    cv.addEventListener('touchstart', function (e) { e.preventDefault(); }, { passive: false });
+    cv.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
+  };
+  Pad.prototype.clear = function () {
+    var cv = this.cv;
+    this.ctx.save();
+    this.ctx.setTransform(1, 0, 0, 1, 0, 0);
+    this.ctx.clearRect(0, 0, cv.width, cv.height);
+    this.ctx.restore();
+    this.dirty = false;
+    this.box.classList.remove('dirty');
+    this.onChange && this.onChange();
+  };
+  Pad.prototype.dataUrl = function () {
+    return this.dirty ? this.cv.toDataURL('image/png') : '';
+  };
+
+  var pad1 = new Pad(document.getElementById('pad1'));
+  var pad2 = new Pad(document.getElementById('pad2'));
+
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { pad1.resize(); pad2.resize(); }, 220);
+  });
+
+  /* ---------------- 입력 ↔ 본문 실시간 연동 ---------------- */
+  var f = {
+    name: document.getElementById('fName'),
+    birth: document.getElementById('fBirth'),
+    phone: document.getElementById('fPhone'),
+    addr: document.getElementById('fAddr'),
+    day: document.getElementById('fDay')
+  };
+
+  function fmtBirth(v) {
+    if (!v) return '';
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+    if (!m) return v;
+    return m[1] + '년 ' + parseInt(m[2], 10) + '월 ' + parseInt(m[3], 10) + '일';
+  }
+  function sync() {
+    var vals = {
+      name: f.name.value.trim(),
+      birth: fmtBirth(f.birth.value),
+      phone: f.phone.value.trim(),
+      addr: f.addr.value.trim(),
+      day: f.day.value ? String(parseInt(f.day.value, 10)) : ''
+    };
+    Object.keys(vals).forEach(function (k) {
+      var nodes = docEl.querySelectorAll('[data-fill="' + k + '"]');
+      for (var i = 0; i < nodes.length; i++) nodes[i].textContent = vals[k];
+    });
+    var prev = document.getElementById('sigPreview2');
+    if (prev) prev.src = pad2.dataUrl() || '';
+    var sp = document.querySelector('[data-sig="2"]');
+    if (sp) sp.style.display = pad2.dirty ? '' : 'none';
+  }
+  Object.keys(f).forEach(function (k) {
+    f[k].addEventListener('input', function () {
+      f[k].closest('.field') && f[k].closest('.field').classList.remove('bad');
+      sync();
+    });
+    f[k].addEventListener('change', sync);
+  });
+  pad2.onChange = sync;
+
+  /* 오늘 날짜를 계약일 기본값으로 */
+  (function () {
+    var d = new Date();
+    if (!f.day.value) {
+      f.day.value = d.getMonth() === 11 ? d.getDate() : d.getDate();
+    }
+  })();
+  sync();
+
+  /* ---------------- 검증 ---------------- */
+  function fieldErr(key, msg) {
+    var wrap = f[key].closest('.field');
+    wrap.classList.add('bad');
+    var e = wrap.querySelector('.err');
+    if (e && msg) e.textContent = msg;
+    return wrap;
+  }
+  function validate() {
+    var bad = [];
+    document.querySelectorAll('.field.bad').forEach(function (el) { el.classList.remove('bad'); });
+    if (!f.name.value.trim()) bad.push(fieldErr('name', '성명을 입력해 주세요.'));
+    if (!f.birth.value) bad.push(fieldErr('birth', '생년월일을 선택해 주세요.'));
+    var digits = f.phone.value.replace(/[^0-9]/g, '');
+    if (!f.phone.value.trim()) bad.push(fieldErr('phone', '연락처를 입력해 주세요.'));
+    else if (digits.length < 9) bad.push(fieldErr('phone', '연락처를 정확히 입력해 주세요.'));
+    if (!f.addr.value.trim()) bad.push(fieldErr('addr', '주소를 입력해 주세요.'));
+    var day = parseInt(f.day.value, 10);
+    if (!day || day < 1 || day > 31) bad.push(fieldErr('day', '계약일(일)을 1~31 사이로 입력해 주세요.'));
+    if (!pad1.dirty) bad.push(document.querySelector('[data-padbox="1"]'));
+    if (!pad2.dirty) bad.push(document.getElementById('pad2').parentNode);
+    return bad;
+  }
+  function flash(el) {
+    if (!el) return;
+    el.style.transition = 'box-shadow .2s';
+    el.style.boxShadow = '0 0 0 3px rgba(214,74,74,.35)';
+    setTimeout(function () { el.style.boxShadow = ''; }, 1400);
+  }
+
+  /* ---------------- PDF 생성 ---------------- */
+  var holder = document.getElementById('pdfHolder');
+  var PAGE_W = 794, PAGE_H = 1123, PAD_X = 56, HEAD = 54, FOOT = 46;
+  var busy = false;
+
+  function createPage() {
+    var p = document.createElement('div');
+    p.className = 'pdf-page';
+    p.style.width = PAGE_W + 'px';
+    p.style.height = PAGE_H + 'px';
+    p.innerHTML =
+      '<div class="pdf-head"><span class="h-l">업무위탁계약서</span>' +
+      '<span class="h-r">' + esc(COMPANY) + ' · ' + esc(PS) + ' ~ ' + esc(PE) + '</span></div>' +
+      '<div class="pdf-content"></div>' +
+      '<div class="pdf-foot"><span class="f-l">乙 <span class="ff-name"></span></span>' +
+      '<span class="f-r"><span class="pf-num"></span></span></div>';
+    holder.appendChild(p);
+    return p;
+  }
+
+  function buildDocClone(info, sig1, sig2, stamp) {
+    var clone = docEl.cloneNode(true);
+    clone.removeAttribute('id');
+    clone.classList.add('pdfdoc');
+    clone.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id'); });
+
+    /* 실시간 반영값 확정 */
+    var fills = {
+      name: info.name, birth: info.birth, phone: info.phone, addr: info.addr, day: info.day
+    };
+    clone.querySelectorAll('[data-fill]').forEach(function (n) {
+      n.textContent = fills[n.getAttribute('data-fill')] || '';
+      if (!n.textContent) n.textContent = ' ';
+    });
+
+    /* 확인인 패드 → 서명 이미지 */
+    var padInline = clone.querySelector('[data-padbox="1"]');
+    if (padInline) {
+      var wrap = document.createElement('span');
+      wrap.className = 'sig-img';
+      var img = document.createElement('img');
+      img.src = sig1;
+      wrap.appendChild(img);
+      padInline.parentNode.replaceChild(wrap, padInline);
+    }
+    /* 지우기 버튼/안내문 제거 */
+    clone.querySelectorAll('.clr, .pad-ph, .pad-foot .cap').forEach(function (n) { n.remove(); });
+    var pf = clone.querySelector('.pad-foot');
+    if (pf) pf.remove();
+
+    /* 乙 표 서명 */
+    var sigCell = clone.querySelector('[data-sig="2"]');
+    if (sigCell) {
+      sigCell.innerHTML = '';
+      var im2 = document.createElement('img');
+      im2.src = sig2;
+      sigCell.appendChild(im2);
+    }
+
+    /* 서명 완료 안내 */
+    var note = document.createElement('div');
+    note.className = 'footer-note';
+    note.innerHTML =
+      '<b>전자서명 확인</b> · 본 계약서는 "乙"이 모바일 전자서명(자필 서명 이미지)으로 체결한 문서이며, ' +
+      '서명 완료 후 내용은 수정할 수 없습니다.<br>' +
+      '서명 완료 일시 : ' + esc(stamp) + '<br>' +
+      '계약기간 : ' + esc(PS) + ' ~ ' + esc(PE);
+    clone.appendChild(note);
+    return clone;
+  }
+
+  function splitBlock(b) {
+    var kids = Array.prototype.slice.call(b.children);
+    if (kids.length < 2) return [b];
+    var out = [];
+    kids.forEach(function (k) { out.push(k); });
+    return out;
+  }
+
+  function layout(src) {
+    holder.innerHTML = '';
+    var pages = [];
+    var page = createPage();
+    pages.push(page);
+    var content = page.querySelector('.pdf-content');
+    var queue = Array.prototype.slice.call(src.children);
+    var guard = 0;
+
+    while (queue.length && guard++ < 4000) {
+      var b = queue.shift();
+      content.appendChild(b);
+      var over = content.scrollHeight - content.clientHeight;
+      if (over > 2) {
+        content.removeChild(b);
+        if (content.children.length === 0) {
+          var parts = splitBlock(b);
+          if (parts.length > 1) { queue = parts.concat(queue); continue; }
+          content.appendChild(b);           /* 단일 블록이 한 장보다 큼 — 그대로 */
+          page = createPage(); pages.push(page); content = page.querySelector('.pdf-content');
+          continue;
+        }
+        page = createPage(); pages.push(page); content = page.querySelector('.pdf-content');
+        content.appendChild(b);
+        if (content.scrollHeight - content.clientHeight > 2 && content.children.length === 1) {
+          content.removeChild(b);
+          var parts2 = splitBlock(b);
+          if (parts2.length > 1) { queue = parts2.concat(queue); continue; }
+          content.appendChild(b);
+        }
+      }
+    }
+    return pages;
+  }
+
+  function setProgress(cur, total, text) {
+    var pr = document.getElementById('progress');
+    pr.classList.add('on');
+    pr.querySelector('.pt').textContent = text || ('PDF 생성 중… ' + cur + ' / ' + total + ' 페이지');
+    pr.querySelector('.bar i').style.width = Math.round(cur / total * 100) + '%';
+  }
+
+  function collect() {
+    return {
+      name: f.name.value.trim(),
+      birth: f.birth.value ? fmtBirth(f.birth.value) : '',
+      birthRaw: f.birth.value,
+      phone: f.phone.value.trim(),
+      addr: f.addr.value.trim(),
+      day: String(parseInt(f.day.value, 10)),
+      stamp: nowStamp()
+    };
+  }
+
+  var last = { url: '', name: '' };
+
+  function triggerDownload() {
+    if (!last.url) return;
+    var a = document.createElement('a');
+    a.href = last.url;
+    a.download = last.name;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { a.remove(); }, 4000);
+  }
+
+  async function generate() {
+    if (busy) return;
+    var bad = validate();
+    if (bad.length) {
+      flash(bad[0]);
+      if (bad[0].scrollIntoView) bad[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    if (!window.jspdf || !window.html2canvas) {
+      alert('PDF 생성 모듈을 불러오지 못했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.');
+      return;
+    }
+    busy = true;
+    var btn = document.getElementById('btnSubmit');
+    btn.disabled = true;
+    var info = collect();
+    var sig1 = pad1.dataUrl();
+    var sig2 = pad2.dataUrl();
+    try {
+      var clone = buildDocClone(info, sig1, sig2, info.stamp);
+      var pages = layout(clone);
+      var total = pages.length;
+      pages.forEach(function (p, i) {
+        p.querySelector('.pf-num').textContent = (i + 1) + ' / ' + total;
+        p.querySelector('.ff-name').textContent = info.name;
+      });
+      setProgress(0, total, 'PDF 준비 중…');
+
+      var jsPDF = window.jspdf.jsPDF;
+      var pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true });
+      pdf.setProperties({
+        title: '색담 업무위탁계약서 - ' + info.name,
+        subject: '업무위탁계약서 (전자서명본)',
+        author: COMPANY,
+        creator: '색담 업무위탁계약서 전자서명'
+      });
+
+      for (var i = 0; i < total; i++) {
+        setProgress(i, total, 'PDF 생성 중… ' + (i + 1) + ' / ' + total + ' 페이지');
+        await new Promise(function (r) { setTimeout(r, 30); });
+        var cv = await window.html2canvas(pages[i], {
+          scale: 2, backgroundColor: '#ffffff', logging: false, useCORS: false,
+          windowWidth: PAGE_W, windowHeight: PAGE_H
+        });
+        var data = cv.toDataURL('image/jpeg', 0.95);
+        if (i > 0) pdf.addPage();
+        pdf.addImage(data, 'JPEG', 0, 0, 210, 297);
+        cv.width = 0; cv.height = 0;
+      }
+      setProgress(total, total, 'PDF 저장 중…');
+
+      var blob = pdf.output('blob');
+      if (last.url) { try { URL.revokeObjectURL(last.url); } catch (e) {} }
+      last.url = URL.createObjectURL(blob);
+      last.name = '색담_업무위탁계약서_' + safeFileName(info.name) + '.pdf';
+
+      triggerDownload();
+
+      /* 완료 화면 */
+      document.getElementById('doneStamp').textContent = '서명 완료 일시 : ' + info.stamp;
+      document.getElementById('doneFile').textContent = last.name + ' · ' + total + '페이지';
+      var dc = document.getElementById('doneCard');
+      dc.classList.add('on');
+      dc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.getElementById('progress').classList.remove('on');
+    } catch (err) {
+      console.error(err);
+      document.getElementById('progress').classList.remove('on');
+      alert('PDF 생성 중 문제가 발생했습니다.\n' + (err && err.message ? err.message : '') +
+        '\n\n아래 "인쇄로 저장"을 이용하시거나, 브라우저를 새로고침한 뒤 다시 시도해 주세요.');
+    } finally {
+      busy = false;
+      btn.disabled = false;
+      holder.innerHTML = '';
+    }
+  }
+
+  document.getElementById('btnSubmit').addEventListener('click', generate);
+  document.getElementById('btnResave').addEventListener('click', triggerDownload);
+  document.getElementById('btnOpen').addEventListener('click', function () {
+    if (last.url) window.open(last.url, '_blank');
+  });
+  document.getElementById('btnPrint').addEventListener('click', function () { window.print(); });
+
+  document.querySelectorAll('[data-clr]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var n = b.getAttribute('data-clr');
+      (n === '1' ? pad1 : pad2).clear();
+    });
+  });
+
+  /* 카톡 인앱 감지 */
+  if (/KAKAOTALK/i.test(navigator.userAgent)) document.body.classList.add('inapp');
+})();
