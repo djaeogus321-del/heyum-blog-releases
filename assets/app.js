@@ -357,6 +357,16 @@
     return clone;
   }
 
+  function loadImage(src) {
+    return new Promise(function (res) {
+      if (!src) return res(null);
+      var im = new Image();
+      im.onload = function () { res(im); };
+      im.onerror = function () { res(null); };
+      im.src = src;
+    });
+  }
+
   function splitBlock(b) {
     var kids = Array.prototype.slice.call(b.children);
     if (kids.length < 2) return [b];
@@ -508,6 +518,8 @@
       info = collect();
       sig1 = pad1.dataUrl();
       sig2 = pad2.dataUrl();
+      window.__stage = 'preload';
+      await Promise.all([loadImage(sig1), loadImage(sig2)]);
       window.__stage = 'clone';
       var clone = buildDocClone(info, sig1, sig2, info.stamp);
       window.__stage = 'layout';
