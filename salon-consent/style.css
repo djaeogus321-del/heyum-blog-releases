@@ -87,9 +87,9 @@ body.in-app .only-app{display:block}
 table.info{width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:16px;font-size:14px}
 table.info th,table.info td{border:1px solid var(--line-2);padding:0;vertical-align:middle;height:44px}
 table.info th{background:#f7f6f2;font-weight:600;font-size:12.5px;color:var(--ink-2);padding:6px 8px;
-  text-align:left;width:22%;white-space:nowrap}
-table.info col.c1{width:23%}
-table.info col.c2{width:27%}
+  text-align:left;white-space:nowrap}
+table.info col.c1{width:21%}
+table.info col.c2{width:29%}
 table.info td{padding:4px 8px}
 table.info td.cell-date{padding:0 4px}
 table.info input[type="date"]{width:100%;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);
