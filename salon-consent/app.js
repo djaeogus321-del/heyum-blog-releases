@@ -105,6 +105,7 @@
 
   /* 체크박스 / 라디오 */
   all('.cb').forEach(function (b) {
+    if (b.classList.contains('xrow')) return;
     b.addEventListener('click', function () {
       var k = b.getAttribute('data-k');
       if (b.getAttribute('role') === 'radio') {
@@ -117,6 +118,19 @@
         b.setAttribute('aria-pressed', now ? 'true' : 'false');
         S[k] = now;
       }
+      updateBar();
+    });
+  });
+
+  /* 빈칸이 들어 있는 체크 항목(알레르기·기타): 사각형만 토글, 글자는 입력 */
+  all('.bxbtn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var row = btn.closest('.cb');
+      var k = row.getAttribute('data-k');
+      var on = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      row.classList.toggle('on', on);
+      S[k] = on;
       updateBar();
     });
   });
@@ -645,7 +659,11 @@
     });
     all('.cb').forEach(function (b) {
       if (b.getAttribute('role') === 'radio') b.setAttribute('aria-checked', 'false');
-      else b.setAttribute('aria-pressed', 'false');
+      else if (b.classList.contains('xrow')) {
+        b.classList.remove('on');
+        var bb = b.querySelector('.bxbtn');
+        if (bb) bb.setAttribute('aria-pressed', 'false');
+      } else b.setAttribute('aria-pressed', 'false');
     });
     $('iDate').value = S.date;
     $('iSdate').value = S.sdate;

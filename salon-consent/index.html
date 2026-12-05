@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f2f0ec">
 <title>시술 동의서 (전자서명·PDF) · 헤엄 무료 배포</title>
-<link rel="stylesheet" href="style.css?v=20261205b">
+<link rel="stylesheet" href="style.css?v=20261205c">
 </head>
 <body>
 
@@ -96,7 +96,10 @@
       <div class="checks">
         <button type="button" class="cb" data-k="c1_0" aria-pressed="false"><i class="bx" aria-hidden="true"></i><span>모발 손상 있음 (끊어짐·갈라짐·탄력 저하)</span></button>
         <button type="button" class="cb" data-k="c1_1" aria-pressed="false"><i class="bx" aria-hidden="true"></i><span>두피 트러블 있음 (발적·가려움·진물·상처)</span></button>
-        <button type="button" class="cb wide" data-k="c1_2" aria-pressed="false"><i class="bx" aria-hidden="true"></i><span>알레르기 / 피부질환 있음:&nbsp;<span class="fill inline" contenteditable="true" role="textbox" aria-label="알레르기·피부질환 내용" data-k="allergy" data-ph="내용"></span></span></button>
+        <div class="cb wide xrow" data-k="c1_2">
+          <button type="button" class="bxbtn" aria-pressed="false" aria-label="알레르기·피부질환 있음"><i class="bx" aria-hidden="true"></i></button>
+          <span class="cbtx">알레르기 / 피부질환 있음:&nbsp;<span class="fill inline" contenteditable="true" role="textbox" aria-label="알레르기·피부질환 내용" data-k="allergy" data-ph="내용"></span></span>
+        </div>
         <button type="button" class="cb" data-k="c1_3" aria-pressed="false"><i class="bx" aria-hidden="true"></i><span>최근 2주 내 염색·펌·탈색 있음</span></button>
       </div>
       <div class="line-memo">
@@ -140,7 +143,10 @@
       <div class="checks">
         <button type="button" class="cb wide" data-k="fx_0" aria-pressed="false"><i class="bx" aria-hidden="true"></i><span><b>펌 / 매직</b>: 컬·웨이브 손상 및 풀림, 모발 끊어짐·갈라짐·녹는 현상, 원하는 컬이 나오지 않는 경우</span></button>
         <button type="button" class="cb wide" data-k="fx_1" aria-pressed="false"><i class="bx" aria-hidden="true"></i><span><b>염색 / 탈색</b>: 두피 트러블(발적, 가려움, 진물), 색 얼룩짐, 원하는 색상과 차이, 모발 손상</span></button>
-        <button type="button" class="cb wide" data-k="fx_2" aria-pressed="false"><i class="bx" aria-hidden="true"></i><span><b>기타</b>:&nbsp;<span class="fill inline" contenteditable="true" role="textbox" aria-label="기타 부작용" data-k="other" data-ph="내용"></span></span></button>
+        <div class="cb wide xrow" data-k="fx_2">
+          <button type="button" class="bxbtn" aria-pressed="false" aria-label="기타 부작용"><i class="bx" aria-hidden="true"></i></button>
+          <span class="cbtx"><b>기타</b>:&nbsp;<span class="fill inline" contenteditable="true" role="textbox" aria-label="기타 부작용" data-k="other" data-ph="내용"></span></span>
+        </div>
       </div>
     </section>
 
@@ -258,6 +264,6 @@
 
 <script src="jspdf.umd.min.js"></script>
 <script src="html2canvas.min.js"></script>
-<script src="app.js?v=20261205b"></script>
+<script src="app.js?v=20261205c"></script>
 </body>
 </html>
