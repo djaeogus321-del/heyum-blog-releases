@@ -75,6 +75,7 @@ body.inapp .notice-bar.only-app{display:block}
 .fill-inl.editing{background:#fff8e3;border-bottom-color:#b08a4f;box-shadow:0 0 0 2px rgba(176,138,79,.15)}
 .fill-inl.fill-line{min-width:8em;text-align:right}
 .fill-inl.fill-num{min-width:1.7em;text-align:center}
+.fill-inl[data-fill="payday"]{min-width:2em}
 .fill-inl[data-fill="addr"]{text-align:left;min-width:11em}
 .fill-inl[data-fill="baddr"]{text-align:left;min-width:10em}
 .fill-inl[data-fill="shop"]{min-width:7em}
@@ -195,6 +196,14 @@ body.inapp .notice-bar.only-app{display:block}
 .pay-row .pay-pm{margin-top:8px;font-size:12.5px;font-weight:700;color:#4a505b}
 .pay-row .pay-pm input{width:3.6em;border:1px solid #d3d8df;border-radius:8px;padding:7px 8px;font-size:14px;font-weight:800;font-family:inherit;text-align:center;margin:0 3px}
 .pay-row .sub{font-size:11px;color:#8a8272;margin-top:6px;line-height:1.5}
+
+/* 정산 지급일(급여일) */
+.payday-wrap{display:flex;align-items:center;gap:8px}
+.payday-wrap .pd-pre,.payday-wrap .pd-suf{font-size:13.5px;font-weight:800;color:#4a505b;flex:none}
+.payday-wrap input{
+  width:5.4em;flex:none;padding:12px 8px;font-size:18px;font-weight:800;
+  font-variant-numeric:tabular-nums;text-align:center;
+}
 .link-box{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
 .link-box .btn-primary{margin-top:0}
 .copy-msg{margin-top:8px;font-size:11.5px;line-height:1.5;color:var(--sub)}

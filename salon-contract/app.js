@@ -66,8 +66,18 @@
     shop: '', ceo: '', addr: '',
     ps: '', pe: '', cd: '',
     payOn: false, pay: '', pm: '6',
+    payday: '10',
     name: '', birth: '', phone: '', baddr: ''
   };
+  /* 급여일(정산 지급일)은 1~31 사이 숫자만. 빈 값이면 기본 10일 */
+  function clampPayday(v) {
+    var d = digitsOf(v).slice(0, 2);
+    if (!d) return '';
+    var n = parseInt(d, 10);
+    if (!n || n < 1) return '1';
+    if (n > 31) return '31';
+    return String(n);
+  }
   var DATE_KEYS = { ps: 1, pe: 1, cd: 1, birth: 1 };
   var MAXLEN = { shop: 40, ceo: 24, addr: 90, name: 24, phone: 20, baddr: 90 };
 
@@ -76,12 +86,14 @@
     if (DATE_KEYS[k]) return dLong(S[k]);
     if (k === 'pay') return S.pay ? fmtMoney(S.pay) + '원' : '';
     if (k === 'pm') return S.pm || '';
+    if (k === 'payday') return S.payday || '';
     return S[k] || '';
   }
   function inputValueOf(k) {
     if (k === 'payOn') return S.payOn ? '1' : '0';
     if (DATE_KEYS[k]) return S[k] || '';
     if (k === 'pay') return fmtMoney(S.pay);
+    if (k === 'payday') return S.payday || '';
     return S[k] || '';
   }
 
@@ -104,7 +116,8 @@
       .replace(/\{\{ADDR\}\}/g, fill('addr', '매장 주소'))
       .replace(/\{\{NAME\}\}/g, fill('name', '성명'))
       .replace(/\{\{PS\}\}/g, fillDate('ps', '시작일'))
-      .replace(/\{\{PE\}\}/g, fillDate('pe', '종료일'));
+      .replace(/\{\{PE\}\}/g, fillDate('pe', '종료일'))
+      .replace(/\{\{PAYDAY\}\}/g, fill('payday', '10', 'fill-num'));
   }
 
   /* ---------------- 계약서 렌더링 ---------------- */
@@ -329,7 +342,8 @@
   /* ---------------- 인라인(본문) 입력 ---------------- */
   var FIELD_LABEL = {
     shop: '매장명', ceo: '대표자명', addr: '매장 소재지', name: '을 성명',
-    phone: '연락처', baddr: '을 주소', pay: '기본급여', pm: '적용기간'
+    phone: '연락처', baddr: '을 주소', pay: '기본급여', pm: '적용기간',
+    payday: '정산 지급일(급여일)'
   };
 
   function onInlineInput(el) {
@@ -339,6 +353,8 @@
       if (S.pay) S.payOn = true;
     } else if (k === 'pm') {
       S.pm = digitsOf(el.textContent).slice(0, 3);
+    } else if (k === 'payday') {
+      S.payday = digitsOf(el.textContent).slice(0, 2);
     } else if (!DATE_KEYS[k]) {
       var v = norm(el.textContent);
       if (MAXLEN[k] && v.length > MAXLEN[k]) v = v.slice(0, MAXLEN[k]);
@@ -356,6 +372,9 @@
       if (!S.pm) S.pm = '6';
       S.pm = String(Math.min(120, Math.max(1, parseInt(S.pm, 10) || 6)));
       el.textContent = S.pm;
+    } else if (k === 'payday') {
+      S.payday = clampPayday(S.payday) || '10';
+      el.textContent = S.payday;
     } else if (!DATE_KEYS[k]) {
       S[k] = norm(el.textContent);
       if (el.textContent !== S[k]) el.textContent = S[k];
@@ -417,6 +436,8 @@
       formatMoneyInput(el);
     } else if (k === 'pm') {
       S.pm = digitsOf(el.value).slice(0, 3);
+    } else if (k === 'payday') {
+      S.payday = digitsOf(el.value).slice(0, 2);
     } else if (DATE_KEYS[k]) {
       S[k] = isoOk(el.value) ? el.value : '';
       if (k === 'ps' && S.ps && (!S.pe || S.pe <= S.ps)) S.pe = addYear(S.ps);
@@ -445,6 +466,14 @@
     });
   }
   bindEvents();
+
+  /* 급여일 칸은 포커스를 벗어나면 1~31 범위로 정리하고, 빈 값은 기본 10일로 되돌린다 */
+  document.addEventListener('focusout', function (e) {
+    var t = e.target;
+    if (!t || !t.getAttribute || t.getAttribute('data-bind') !== 'payday') return;
+    S.payday = clampPayday(S.payday) || '10';
+    renderViews();
+  });
 
   /* ---------------- 매장(갑) 설정 카드 ---------------- */
   var cfgCard = $('cfgCard'), cfgHead = $('cfgHead'), cfgBody = $('cfgBody');
@@ -483,6 +512,7 @@
       if (S.pay) q.set('pay', S.pay);
       if (S.pm && S.pm !== '6') q.set('pm', S.pm);
     }
+    q.set('payday', S.payday || '10');
     var s = q.toString();
     return baseUrl() + (s ? '?' + s : '');
   }
@@ -553,6 +583,8 @@
     if (q.get('payon') === '1') { S.payOn = true; has = true; }
     if (q.get('pay')) { S.pay = digitsOf(q.get('pay')); S.payOn = true; has = true; }
     if (q.get('pm')) S.pm = digitsOf(q.get('pm')) || '6';
+    var pd = q.get('payday') || q.get('pday');
+    if (pd) { S.payday = clampPayday(pd) || '10'; has = true; }
     return has;
   }
 
@@ -631,6 +663,7 @@
     if (DATE_KEYS[k]) return dLong(S[k]);
     if (k === 'pay') return S.pay ? fmtMoney(S.pay) + '원' : '';
     if (k === 'pm') return S.pm || '';
+    if (k === 'payday') return S.payday || '10';
     return norm(S[k]);
   }
 

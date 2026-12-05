@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#111318">
 <title>미용실 업무위탁계약서 · 전자서명 (헤엄 무료 배포)</title>
-<link rel="stylesheet" href="style.css?v=20261205c">
+<link rel="stylesheet" href="style.css?v=20261205d">
 </head>
 <body>
 <div class="wrap">
@@ -66,6 +66,16 @@
         <label for="sCd">계약 작성일</label>
         <input id="sCd" type="date" data-bind="cd">
         <div class="sub">비워두면 계약기간 시작일로 인쇄됩니다.</div>
+      </div>
+
+      <div class="field">
+        <label for="sPayday">정산 지급일 (급여일)</label>
+        <div class="payday-wrap">
+          <span class="pd-pre">익월</span>
+          <input id="sPayday" type="text" inputmode="numeric" data-bind="payday" autocomplete="off" placeholder="10" aria-label="매출 정산 지급일(급여일, 일)">
+          <span class="pd-suf">일</span>
+        </div>
+        <div class="sub">제5조 5항에 들어가는 지급일입니다. 예) 익월 15일에 지급 → <b>15</b>. 비워두면 10일로 인쇄됩니다. 계약서 본문 괄호 안 숫자를 직접 눌러 고쳐도 함께 바뀝니다.</div>
       </div>
 
       <div class="field">
@@ -184,9 +194,9 @@
 
 <div id="pdfHolder" aria-hidden="true"></div>
 
-<script src="html2canvas.min.js?v=20261205c"></script>
-<script src="jspdf.umd.min.js?v=20261205c"></script>
-<script src="data.js?v=20261205c"></script>
-<script src="app.js?v=20261205c"></script>
+<script src="html2canvas.min.js?v=20261205d"></script>
+<script src="jspdf.umd.min.js?v=20261205d"></script>
+<script src="data.js?v=20261205d"></script>
+<script src="app.js?v=20261205d"></script>
 </body>
 </html>
