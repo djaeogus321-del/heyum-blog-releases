@@ -417,6 +417,12 @@
     setTimeout(function () { a.remove(); }, 4000);
   }
 
+  function showError(msg) {
+    var box = document.getElementById('errBox');
+    box.textContent = msg;
+    box.style.display = 'block';
+  }
+
   async function generate() {
     if (busy) return;
     var bad = validate();
@@ -426,9 +432,10 @@
       return;
     }
     if (!window.jspdf || !window.html2canvas) {
-      alert('PDF 생성 모듈을 불러오지 못했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.');
+      showError('PDF 생성 모듈을 불러오지 못했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.');
       return;
     }
+    document.getElementById('errBox').style.display = 'none';
     busy = true;
     var btn = document.getElementById('btnSubmit');
     btn.disabled = true;
@@ -436,8 +443,11 @@
     var sig1 = pad1.dataUrl();
     var sig2 = pad2.dataUrl();
     try {
+      window.__stage = 'clone';
       var clone = buildDocClone(info, sig1, sig2, info.stamp);
+      window.__stage = 'layout';
       var pages = layout(clone);
+      window.__stage = 'layout-done:' + pages.length;
       var total = pages.length;
       pages.forEach(function (p, i) {
         p.querySelector('.pf-num').textContent = (i + 1) + ' / ' + total;
@@ -455,6 +465,7 @@
       });
 
       for (var i = 0; i < total; i++) {
+        window.__stage = 'render:' + (i + 1);
         setProgress(i, total, 'PDF 생성 중… ' + (i + 1) + ' / ' + total + ' 페이지');
         await new Promise(function (r) { setTimeout(r, 30); });
         var cv = await window.html2canvas(pages[i], {
@@ -483,10 +494,12 @@
       dc.scrollIntoView({ behavior: 'smooth', block: 'center' });
       document.getElementById('progress').classList.remove('on');
     } catch (err) {
+      window.__lastErr = String((err && err.stack) || err);
       console.error(err);
       document.getElementById('progress').classList.remove('on');
-      alert('PDF 생성 중 문제가 발생했습니다.\n' + (err && err.message ? err.message : '') +
-        '\n\n아래 "인쇄로 저장"을 이용하시거나, 브라우저를 새로고침한 뒤 다시 시도해 주세요.');
+      showError('PDF 생성 중 문제가 발생했습니다. (' + (window.__stage || '') + ') ' +
+        (err && err.message ? err.message : '') +
+        ' — 페이지를 새로고침한 뒤 다시 시도하시거나, 아래 "인쇄로 저장"을 이용해 주세요.');
     } finally {
       busy = false;
       btn.disabled = false;
@@ -495,6 +508,7 @@
   }
 
   document.getElementById('btnSubmit').addEventListener('click', generate);
+  window.__gen = generate;
   document.getElementById('btnResave').addEventListener('click', triggerDownload);
   document.getElementById('btnOpen').addEventListener('click', function () {
     if (last.url) window.open(last.url, '_blank');
