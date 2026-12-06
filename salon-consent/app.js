@@ -38,6 +38,21 @@
   /* ---------------- 상태 ---------------- */
   var DEFAULT_LIMIT = '예) 흑발→밝은 톤은 1회로 불가, 2~3회 단계적으로만 가능.';
 
+  /* 3항 선택값에 따라 3·5·6항 본문이 바뀐다. 기본(선택 전·일반) = 일반 시술 문구. */
+  var TEXTS = {
+    normal: {
+      s3: '본인(고객)은 담당 디자이너로부터 현재 모발·두피 상태 진단 결과와 희망 시술 시 예상되는 위험 요소 및 결과에 대해 사전에 충분한 설명을 들었으며, 이에 확인하고 동의하여 시술을 진행합니다.',
+      s5: '본 시술은 시술 전 모발 상태와 예상 가능한 주의사항에 대해 충분한 설명을 듣고, 고객님의 확인 및 동의하에 진행하는 시술입니다. 시술 후 발생하는 AS는 매장 별도 규정에 따릅니다.',
+      s6: '본인은 위 1~5항의 설명을 충분히 이해하였으며, 시술 전 설명과 본인의 확인·동의하에 시술을 진행하였음을 확인합니다. 시술 후 발생할 수 있는 컬·웨이브 불만족, 모발 손상, 두피 트러블 등의 A/S는 매장 별도 규정에 따르며, 단, 매장의 고의·중과실로 인한 손해와 신체 피해는 이에 포함되지 않습니다.'
+    },
+    requested: {
+      s3: '본인(고객)은 담당 디자이너로부터 현재 모발·두피 상태 진단 결과와 희망 시술 시 예상되는 위험 요소 및 결과에 대해 사전에 충분한 설명을 들었습니다. 디자이너가 현재 모발 상태를 고려할 때 해당 시술이 어렵거나 손상 위험이 있어 권장하기 어렵다고 명확히 고지하였음에도, 본인은 이를 충분히 이해한 상태에서 본인의 의사로 시술 진행을 요청하였으며, 이에 따라 시술이 진행됨을 확인합니다.',
+      s5: '본 시술은 디자이너가 권장하지 않았음에도 고객 요청으로 진행하는 시술입니다. 사전에 고지한 위험이 현실화된 경우 무료 재시술·환불 대상이 아닙니다. 일반 시술의 AS는 매장 별도 규정에 따릅니다.',
+      s6: '본인은 위 1~5항의 설명을 충분히 이해하였으며, 디자이너의 권고와 다르게 본인의 의사로 시술을 요청·진행하였음을 확인합니다. 이에 따라 시술 이후 발생할 수 있는 컬·웨이브 불만족, 모발 손상, 두피 트러블 등 결과에 대하여, 권고와 다르게 진행한 범위 내에서는 디자이너 및 매장에 A/S·환불·손해배상을 요구하지 않는 것에 동의합니다. 단, 신체 피해와 매장의 고의·중과실은 제외합니다.'
+    }
+  };
+  function reqTexts() { return S.req === 'requested' ? TEXTS.requested : TEXTS.normal; }
+
   var S = {
     shop: '', designer: '', date: todayISO(),
     customer: '', service: '', hair: '',
@@ -113,6 +128,7 @@
         var on = b.getAttribute('aria-checked') === 'true';
         all('.cb[data-k="' + k + '"]').forEach(function (o) { o.setAttribute('aria-checked', 'false'); });
         if (!on) { b.setAttribute('aria-checked', 'true'); S[k] = v; } else { S[k] = ''; }
+        if (k === 'req') applyReq();
       } else {
         var now = b.getAttribute('aria-pressed') !== 'true';
         b.setAttribute('aria-pressed', now ? 'true' : 'false');
@@ -319,6 +335,15 @@
     document.body.removeChild(t);
   }
 
+  /* ---------------- 3항 선택에 따른 3·5·6항 문구 전환 ---------------- */
+  var reqBody = { s3: $('p3Body'), s5: $('p5Body'), s6: $('p6Body') };
+  function applyReq() {
+    var t = reqTexts();
+    Object.keys(reqBody).forEach(function (k) {
+      if (reqBody[k]) reqBody[k].textContent = t[k];
+    });
+  }
+
   /* ---------------- 하단 상태 ---------------- */
   function updateBar() {
     var name = S.cName || S.customer || '';
@@ -373,9 +398,10 @@
       ck(S.limitOk, '한계 설명 확인함') +
       '</div>';
 
+    var T = reqTexts();
     var s3 = '<div class="d-sec">' +
       '<div class="d-h">3. 사전 설명 및 고객 요청 확인</div>' +
-      '<p class="d-p">본인(고객)은 담당 디자이너로부터 현재 모발·두피 상태 진단 결과와 희망 시술 시 예상되는 위험 요소 및 결과에 대해 사전에 충분한 설명을 들었습니다. 디자이너가 현재 모발 상태를 고려할 때 해당 시술이 어렵거나 손상 위험이 있어 권장하기 어렵다고 명확히 고지하였음에도, 본인은 이를 충분히 이해한 상태에서 본인의 의사로 시술 진행을 요청하였으며, 이에 따라 시술이 진행됨을 확인합니다.</p>' +
+      '<p class="d-p">' + esc(T.s3) + '</p>' +
       '<div class="d-line"><span class="lb2" style="font-weight:700">고객 요청 시술 확인:</span></div>' +
       ck(S.req === 'requested', '본 시술은 담당 디자이너가 권장하지 않음에도 고객의 요청으로 진행합니다.') +
       ck(S.req === 'normal', '일반 시술입니다.') +
@@ -390,12 +416,12 @@
 
     var s5 = '<div class="d-sec">' +
       '<div class="d-h">5. AS 안내</div>' +
-      '<p class="d-p">본 시술은 디자이너가 권장하지 않았음에도 고객 요청으로 진행하는 시술입니다. 사전에 고지한 위험이 현실화된 경우 무료 재시술·환불 대상이 아닙니다. 일반 시술의 AS는 매장 별도 규정에 따릅니다.</p>' +
+      '<p class="d-p">' + esc(T.s5) + '</p>' +
       '</div>';
 
     var s6 = '<div class="d-sec">' +
       '<div class="d-h">6. 동의 사항</div>' +
-      '<p class="d-p">본인은 위 1~4항의 설명을 충분히 이해하였으며, 디자이너의 권고와 다르게 본인의 의사로 시술을 요청·진행하였음을 확인합니다. 이에 따라 시술 이후 발생할 수 있는 컬·웨이브 불만족, 모발 손상, 두피 트러블 등 결과에 대하여, 권고와 다르게 진행한 범위 내에서는 디자이너 및 매장에 A/S·환불·손해배상을 요구하지 않는 것에 동의합니다. 단, 신체 피해와 매장의 고의·중과실은 제외합니다.</p>' +
+      '<p class="d-p">' + esc(T.s6) + '</p>' +
       ck(S.agree, '<b>위 1~6항의 안내를 모두 읽고 이해하였으며, 이에 동의합니다.</b> (고객 확인)') +
       '</div>';
 
@@ -682,6 +708,7 @@
     $('iSdate').value = S.sdate;
     $('iDname').value = '';
     $('iCname').value = '';
+    applyReq();
     padD.clear(); padC.clear();
     $('doneCard').hidden = true;
     $('errBox').hidden = true;
@@ -712,6 +739,7 @@
       $('cfgHead').setAttribute('aria-expanded', 'true');
       $('cfgBody').hidden = false;
     }
+    applyReq();
     updateBar();
     /* 패드 크기 확정 후 한 번 더 */
     setTimeout(function () { padD.resize(); padC.resize(); }, 120);
@@ -719,5 +747,5 @@
   init();
 
   /* 테스트 훅 */
-  window.__consent = { S: S, buildDoc: buildDoc, layout: layout, generate: generate, pads: { d: padD, c: padC } };
+  window.__consent = { S: S, buildDoc: buildDoc, layout: layout, generate: generate, applyReq: applyReq, pads: { d: padD, c: padC } };
 })();
