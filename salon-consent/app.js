@@ -349,7 +349,7 @@
     var head = '';
     head += '<div class="d-title"><h1>시술 동의서</h1>' +
       '<p class="d-sub">Service Consent Form  ·  헤엄 버전</p></div>';
-    head += '<p class="d-intro">이 동의서는 디자이너가 권장하지 않는데도 고객이 “그래도 해달라”고 요청해서 진행하는 시술에 대한 것입니다. 위험 고지와 고객 요청을 서면으로 남깁니다.</p>';
+    head += '<p class="d-intro">시술 전 모발 이력과 예상 가능한 주의사항을 충분히 설명드렸으며, 고객님의 확인 및 동의하에 시술을 진행하기 위한 문서입니다.</p>';
 
     head += '<table class="d-tbl"><colgroup><col style="width:16%"><col style="width:34%"><col style="width:16%"><col style="width:34%"></colgroup><tbody>' +
       '<tr><th>매장명</th><td>' + esc(S.shop) + '</td><th>작성일자</th><td>' + esc(dLong(D)) + '</td></tr>' +
