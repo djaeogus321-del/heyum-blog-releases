@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="2026-12-08-preview-4">
+<meta name="version" content="2026-12-08-preview-5">
 <title>헤엄 오픈마켓 · 비회원 주문</title>
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="미용실 티테이블·원형 테이블 매트·살롱 운영 풀 키트. 회원가입 없이 계좌이체로 주문하는 헤엄 오픈마켓.">
@@ -425,6 +425,7 @@ s{text-decoration-thickness:1px}
 /* ── 토스트 ───────────────────────────────────────────────────── */
 .toast{position:fixed;left:50%;top:104px;transform:translate(-50%,-8px);z-index:90;background:#000;color:#fff;font-size:10px;line-height:14px;font-weight:700;letter-spacing:.06em;padding:12px 18px;max-width:calc(100vw - 36px);text-align:center;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.low{top:auto;bottom:calc(78px + env(safe-area-inset-bottom))}
 
 /* ── 모션 ─────────────────────────────────────────────────────── */
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -1068,6 +1069,7 @@ const K_ORDERS = 'heyum_mall2_orders_v1';
 
 function toast(msg) {
   const t = $('#toast');
+  t.classList.toggle('low', !document.querySelector('.drawer.open'));
   t.textContent = msg || '복사되었습니다';
   t.classList.add('on');
   clearTimeout(toast._t);
