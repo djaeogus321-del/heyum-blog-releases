@@ -212,8 +212,6 @@ s{text-decoration-thickness:1px}
 .cb-cnt{font-size:8.5px;line-height:1;letter-spacing:.18em;text-transform:uppercase;color:#bbb}
 .cb-tot{font-size:13px;line-height:1;font-weight:700;letter-spacing:.03em}
 .cb-go{font-size:9.5px;line-height:1;font-weight:700;letter-spacing:.18em;text-transform:uppercase;flex:0 0 auto}
-.cb-meter{position:relative;height:2px;background:#3a3a3a;margin-top:12px;overflow:hidden}
-.cb-meter span{position:absolute;left:0;top:0;bottom:0;width:0;background:#fff;transition:width .4s ease}
 .cb-hint{font-size:8.5px;line-height:1;letter-spacing:.08em;color:#bbb;padding:8px 0 12px}
 .db-in{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
 .db-left{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
@@ -234,12 +232,6 @@ s{text-decoration-thickness:1px}
 .panel-bd{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:2px 18px 8px;-webkit-overflow-scrolling:touch}
 .panel-ft{flex:0 0 auto;padding:16px 18px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--hair)}
 .drawer-note{font-size:9.5px;line-height:16px;color:var(--muted);padding:14px 0 6px;letter-spacing:.02em}
-
-/* 무료배송 진행바 */
-.meter{background:#f1efeb;height:3px;margin:16px 0 8px;position:relative;overflow:hidden}
-.meter span{position:absolute;left:0;top:0;bottom:0;background:#000;width:0;transition:width .4s ease}
-.meter-txt{font-size:9px;line-height:14px;letter-spacing:.02em}
-.meter-txt b{font-weight:700}
 
 /* 장바구니 행 */
 .crow{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid var(--hair)}
@@ -481,8 +473,8 @@ s{text-decoration-thickness:1px}
   <section class="facts" aria-label="배송 기준">
     <div class="wrap">
       <ul>
-        <li>제품 합계 <b>70,000원 이상 무료배송</b> · 미만이면 3,500원</li>
-        <li>제주도는 <b>100,000원 이상 무료</b> · 미만이면 3,000원 추가</li>
+        <li>실물 상품 배송비는 금액과 무관하게 <b>3,500원</b></li>
+        <li>제주도는 <b>3,000원 추가</b> · 실물 상품 총 6,500원</li>
         <li>모든 가격은 <b>부가세 포함</b>입니다</li>
       </ul>
     </div>
@@ -550,8 +542,8 @@ s{text-decoration-thickness:1px}
         </div>
         <div class="foot-col">
           <p class="t">Info</p>
-          <span class="l">70,000원 이상 무료배송</span>
-          <span class="l">제주 100,000원 이상 무료</span>
+          <span class="l">실물 배송비 3,500원</span>
+          <span class="l">제주도 +3,000원 (총 6,500원)</span>
           <span class="l">부가세 포함</span>
         </div>
         <div class="foot-col">
@@ -668,7 +660,7 @@ s{text-decoration-thickness:1px}
           </div>
           <p class="err" id="eAddr" hidden></p>
           <div class="jeju" id="jejuNote" hidden>
-            <b>제주도 배송</b> — 100,000원 이상 무료배송, 미만이면 3,000원이 추가됩니다. 입금액에 자동 반영했습니다.
+            <b>제주도 배송</b> — 제주도는 배송비 3,000원이 추가됩니다(실물 상품 총 6,500원). 입금액에 자동 반영했습니다.
           </div>
         </div>
         <div class="field" id="addrSkipNote" hidden>
@@ -835,8 +827,7 @@ s{text-decoration-thickness:1px}
       </span>
       <span class="cb-go">주문하기 →</span>
     </button>
-    <div class="cb-meter"><span id="barFill"></span></div>
-    <p class="cb-hint" id="barHint">70,000원 이상 무료배송</p>
+    <p class="cb-hint" id="barHint">실물 상품 배송비 3,500원</p>
   </div>
 </div>
 
@@ -922,7 +913,7 @@ const SUPABASE = {
 /* ── ② 상점 설정 ─────────────────────────────────────────────── */
 const CONFIG = {
   account: { bank: '국민은행', number: '704902-00-046072', holder: '엄대현' },
-  shipping: { freeOver: 70000, fee: 3500, jejuFreeOver: 100000, jejuExtra: 3000 },
+  shipping: { fee: 3500, jejuExtra: 3000 },
   storeName: '헤엄 오픈마켓'
 };
 
@@ -935,7 +926,7 @@ const PRODUCTS = [
     id: 'table',
     category: '미용실 가구',
     name: '8차 공구로 검증된 미용실 티테이블',
-    intro: '원장님들께 이미 검증된 공구 상품입니다. 배송비는 70,000원 이상 무료, 미만이면 3,500원입니다.',
+    intro: '원장님들께 이미 검증된 공구 상품입니다. 배송비는 3,500원입니다.',
     detail: '8차 공구로 검증된 미용실 티테이블. 원장님들께 이미 검증된 공구 상품입니다. 주문서 작성 후 계좌이체로 결제해 주세요.',
     price: 25000,
     type: 'physical',
@@ -1131,19 +1122,13 @@ const cartHasPhysical = () => cart.some(it => P(it.pid).type === 'physical');
 const cartHasDigital = () => cart.some(it => P(it.pid).type === 'digital');
 const cartHasCustoms = () => cart.some(it => P(it.pid).customs);
 
-/* 배송비: 70,000원 이상 무료 / 제주는 100,000원 기준 + 3,000원 */
-function shippingInfo(subtotal, jeju) {
+/* 배송비: 실물 상품은 금액과 무관하게 3,500원, 제주도는 +3,000원(총 6,500원). 디지털 상품만이면 0원 */
+function shippingInfo(jeju) {
   const s = CONFIG.shipping;
   if (!cart.length || !cartHasPhysical()) {
-    return { fee: 0, free: true, target: s.freeOver, remaining: 0, jeju: false, digitalOnly: true };
+    return { fee: 0, jeju: false, digitalOnly: true };
   }
-  if (jeju) {
-    if (subtotal >= s.jejuFreeOver) return { fee: 0, free: true, target: s.jejuFreeOver, remaining: 0, jeju: true };
-    const base = subtotal >= s.freeOver ? 0 : s.fee;
-    return { fee: base + s.jejuExtra, free: false, target: s.jejuFreeOver, remaining: s.jejuFreeOver - subtotal, jeju: true };
-  }
-  if (subtotal >= s.freeOver) return { fee: 0, free: true, target: s.freeOver, remaining: 0, jeju: false };
-  return { fee: s.fee, free: false, target: s.freeOver, remaining: s.freeOver - subtotal, jeju: false };
+  return { fee: s.fee + (jeju ? s.jejuExtra : 0), jeju: !!jeju, digitalOnly: false };
 }
 function isJeju(zip, addr) {
   const z = digits(zip);
@@ -1304,7 +1289,7 @@ function openProduct(pid) {
       <p class="detail-note" id="detailNote">${note.join(' · ')}</p>
       <div class="detail-cta"><button class="btn-primary" type="button" id="btnDetailAdd">+ 담기</button></div>
       <div class="detail-meta">
-        <div class="row"><span class="k">배송비</span><span>70,000원 이상 무료 · 미만 3,500원<br>제주 100,000원 이상 무료 · 미만 3,000원 추가</span></div>
+        <div class="row"><span class="k">배송비</span><span>실물 상품 3,500원<br>제주도 +3,000원(총 6,500원) · 디지털 상품 0원</span></div>
         <div class="row"><span class="k">증빙</span><span>현금영수증 또는 세금계산서</span></div>
         <div class="row"><span class="k">결제</span><span>계좌이체 · 국민은행 704902-00-046072 (예금주 엄대현)</span></div>
       </div>
@@ -1406,7 +1391,7 @@ function renderCart() {
   badge.hidden = count === 0;
 
   const sub = cartSubtotal();
-  const base = shippingInfo(sub, false);
+  const base = shippingInfo(false);
 
   const bar = $('#cartBar');
   const onShop = !$('#viewShop').hidden;
@@ -1416,12 +1401,9 @@ function renderCart() {
   if (count > 0) {
     $('#barCnt').textContent = `장바구니 ${count}개`;
     setMoney($('#barTot'), sub + base.fee, true);
-    $('#barFill').style.width = Math.min(100, Math.round((sub / base.target) * 100)) + '%';
     $('#barHint').textContent = base.digitalOnly
       ? '디지털 상품 · 배송비 0원'
-      : (base.remaining > 0
-        ? `무료배송까지 ${wonTxt(base.remaining)} · 배송비 ${wonTxt(base.fee)}`
-        : '무료배송 적용');
+      : `배송비 ${wonTxt(base.fee)} · 제주도는 주문서에서 +3,000원`;
   }
 
   const body = $('#cartBody');
@@ -1450,15 +1432,13 @@ function renderCart() {
     }).join('');
   }
 
-  const info2 = shippingInfo(sub, false);
+  const info2 = shippingInfo(false);
   $('#cartSum').innerHTML = `
-    <div class="meter"><span style="width:${info2.digitalOnly ? 0 : Math.min(100, Math.round((sub / info2.target) * 100))}%"></span></div>
-    <p class="meter-txt">${info2.digitalOnly ? '<b>디지털 상품</b> · 배송비 0원' : (info2.remaining > 0 ? `무료배송까지 <b>${wonTxt(info2.remaining)}</b>` : '<b>무료배송</b> 적용')}</p>
-    <div style="margin-top:14px">
+    <div style="margin-top:2px">
       <div class="sumrow"><span>상품 합계</span><span>${wonTxt(sub)}</span></div>
       <div class="sumrow"><span>배송비</span><span>${info2.fee === 0 ? '무료' : wonTxt(info2.fee)}</span></div>
       <div class="sumrow total"><span>입금 예정 금액</span><b>${wonTxt(sub + info2.fee)}</b></div>
-      <p class="hintline" style="margin-top:8px">${info2.digitalOnly ? '이메일로 전달되는 상품입니다.' : '제주도 배송은 100,000원 미만일 때 3,000원이 추가됩니다. (주문서 주소 기준)'}</p>
+      <p class="hintline" style="margin-top:8px">${info2.digitalOnly ? '이메일로 전달되는 상품입니다.' : '제주도 배송은 3,000원이 추가됩니다. (주문서 주소 기준)'}</p>
     </div>`;
   $('#btnCheckout').disabled = !cart.length;
 
@@ -1511,7 +1491,7 @@ function currentJeju() {
 function renderForm() {
   const sub = cartSubtotal();
   const jeju = currentJeju();
-  const info = shippingInfo(sub, jeju);
+  const info = shippingInfo(jeju);
 
   $('#formItems').innerHTML = cart.map(it => {
     const p = P(it.pid);
@@ -1526,7 +1506,7 @@ function renderForm() {
     <div class="sumrow"><span>상품 합계</span><span>${wonTxt(sub)}</span></div>
     <div class="sumrow"><span>배송비${jeju ? ' (제주)' : ''}</span><span>${info.fee === 0 ? '무료' : wonTxt(info.fee)}</span></div>
     <div class="sumrow total"><span>입금 예정 금액</span><b>${wonTxt(sub + info.fee)}</b></div>
-      <p class="hintline" style="margin-top:8px">${info.digitalOnly ? '디지털 상품은 배송비가 없습니다.' : (jeju ? '제주도 배송 — 100,000원 이상 무료, 미만이면 3,000원 추가' : '70,000원 이상 무료배송')}</p>`;
+      <p class="hintline" style="margin-top:8px">${info.digitalOnly ? '디지털 상품은 배송비가 없습니다.' : (jeju ? '제주도 배송 — 기본 3,500원 + 제주 3,000원 = 6,500원' : '실물 상품 배송비 3,500원 (금액과 무관)')}</p>`;
 
   $('#jejuNote').hidden = !jeju;
 
@@ -1716,7 +1696,7 @@ async function submitOrder(e) {
 
   const payload = orderPayload();
   const sub = cartSubtotal();
-  const info = shippingInfo(sub, currentJeju());
+  const info = shippingInfo(currentJeju());
   let order = null;
 
   try {

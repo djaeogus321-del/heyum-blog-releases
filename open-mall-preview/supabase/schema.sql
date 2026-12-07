@@ -1,5 +1,5 @@
 -- ============================================================================
--- 헤엄 오픈마켓 · Supabase 스키마 (2026-12-08)
+-- 헤엄 오픈마켓 · Supabase 스키마 (2026-12-08, 배송비 무료 기준 제거판)
 --  - 상품·설정·주문·주문번호 일련번호
 --  - place_order()      : 서버에서 가격·배송비 최종 계산 후 주문 생성 (비회원)
 --  - get_guest_order()  : 주문번호 + 연락처로 조회
@@ -57,13 +57,16 @@ create table if not exists public.shop_settings (
   bank            text not null default '국민은행',
   account_no      text not null default '704902-00-046072',
   account_holder  text not null default '엄대현',
-  free_over       integer not null default 70000,
-  shipping_fee    integer not null default 3500,
-  jeju_free_over  integer not null default 100000,
-  jeju_extra      integer not null default 3000,
+  shipping_fee    integer not null default 3500,   -- 실물 상품 기본 배송비 (금액과 무관)
+  jeju_extra      integer not null default 3000,   -- 제주도 추가 배송비
   updated_at      timestamptz not null default now()
 );
 insert into public.shop_settings (id) values (1) on conflict (id) do nothing;
+
+-- 이전 버전(70,000원 이상 무료 · 제주 100,000원 이상 무료)에서 올라온 경우 무료 기준 컬럼을 정리합니다.
+-- (create table if not exists 로는 기존 컬럼이 지워지지 않으므로 따로 둡니다.)
+alter table public.shop_settings drop column if exists free_over;
+alter table public.shop_settings drop column if exists jeju_free_over;
 
 -- ── 3. 주문 ────────────────────────────────────────────────────────────────
 create table if not exists public.orders (
@@ -273,18 +276,10 @@ begin
              and (v_zip::int between 63000 and 63644))
             or (coalesce(v_address,'') like '%제주%');
 
-  -- 배송비
+  -- 배송비: 실물 상품은 금액과 무관하게 기본 3,500원, 제주도는 3,000원 추가(총 6,500원). 디지털만이면 0원.
   if v_has_physical then
-    if v_jeju then
-      if v_items_total >= v_settings.jeju_free_over then
-        v_shipping := 0;
-      else
-        v_shipping := (case when v_items_total >= v_settings.free_over then 0 else v_settings.shipping_fee end)
-                      + v_settings.jeju_extra;
-      end if;
-    else
-      v_shipping := case when v_items_total >= v_settings.free_over then 0 else v_settings.shipping_fee end;
-    end if;
+    v_shipping := v_settings.shipping_fee
+                  + (case when v_jeju then v_settings.jeju_extra else 0 end);
   else
     v_shipping := 0;  -- 디지털만
   end if;
