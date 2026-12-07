@@ -7,6 +7,8 @@
 --  - notify_new_order() : ntfy 푸시 (pg_net, 주제는 Vault에 보관)
 --
 --  실행 방법: Supabase 대시보드 → SQL Editor → 이 파일 전체 붙여넣기 → Run
+--  먼저 Database → Extensions 에서 pg_cron, pg_net, supabase_vault 가 켜져 있어야 합니다.
+--  (이미 켜져 있으면 create extension 문은 그냥 넘어갑니다.)
 --  주의: service_role 키·DB 비밀번호는 어디에도 저장하지 않습니다.
 --        이 파일은 anon(공개) 키로만 호출되며, 테이블 직접 접근은 RLS로 막습니다.
 -- ============================================================================

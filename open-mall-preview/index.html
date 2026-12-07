@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="2026-12-08-preview-2">
+<meta name="version" content="2026-12-08-preview-3">
 <title>헤엄 오픈마켓 · 비회원 주문</title>
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="미용실 티테이블·원형 테이블 매트·살롱 운영 풀 키트. 회원가입 없이 계좌이체로 주문하는 헤엄 오픈마켓.">
@@ -338,6 +338,11 @@ s{text-decoration-thickness:1px}
 @media (min-width:820px){.form-shell{padding:44px 32px 0}}
 @media (min-width:1000px){.form-shell{grid-template-columns:340px 1fr;gap:64px;align-items:start}.summary-col{position:sticky;top:100px}}
 .summary-col .sect{border-top:1px solid #000;padding-top:18px}
+.acctbox{margin-top:26px;padding-top:16px;border-top:1px solid #000}
+.acctbox h2{font-size:9px;line-height:1;letter-spacing:.2em;text-transform:uppercase;color:#999}
+.acctbox .holder{margin-top:10px;font-size:10px;line-height:16px;letter-spacing:.03em}
+.acctbox .em-red{margin-top:12px}
+.summary-col .sumrow.total{font-size:13.5px}
 .sect{border-top:1px solid #000;padding:18px 0 4px;margin-top:28px}
 .form .sect:first-of-type{margin-top:0}
 .sect-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:9.5px;line-height:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
@@ -614,6 +619,15 @@ s{text-decoration-thickness:1px}
         <h2 class="sect-title">주문 상품<span>주문</span></h2>
         <div class="items" id="formItems"></div>
         <div class="sum" id="formSum"></div>
+        <div class="acctbox">
+          <h2>입금 계좌</h2>
+          <div class="acct">
+            <span class="no">국민은행 704902-00-046072</span>
+            <button class="btn-copy" type="button" data-copy="704902-00-046072">복사</button>
+          </div>
+          <p class="holder">예금주 <b style="font-weight:700">엄대현</b></p>
+          <p class="em-red">입금자명이 받는 분 성함과 다르면 꼭 정확히 적어 주세요.</p>
+        </div>
       </section>
     </aside>
 
