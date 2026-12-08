@@ -46,9 +46,9 @@ insert into public.products (id, name, category, type, price, customs, sort_orde
      {"id":"160","label":"160cm","price":38000}]'::jsonb),
   ('salon-kit', '살롱 운영 풀 키트 (디지털 전자책)', '디지털', 'digital', 19900, false, 3,
    '[{"id":"full","label":"풀 키트","price":19900}]'::jsonb),
-  -- 2027 전자책 2종: 화면은 첫 로드 24시간 동안 18,900원, 이후 122,900원으로 바뀝니다.
-  -- 아래 가격은 얼리버드(18,900) 기준입니다. 24시간이 지난 뒤에는 맨 아래 '얼리버드 종료' SQL을 실행해
-  -- 서버 가격도 122,900으로 맞춰 주세요. (서버는 시간에 따른 가격 전환을 스스로 하지 않습니다)
+  -- 2027 전자책 2종: 화면은 첫 로드 36시간 동안 18,900원, 이후 48시간 29,900원, 그 뒤 상시 할인 39,900원입니다.
+  -- 아래 가격은 1차 얼리버드(18,900) 기준입니다. 단계가 바뀌면 맨 아래 '가격 단계 전환' SQL을 실행해
+  -- 서버 가격도 맞춰 주세요. (서버는 시간에 따른 가격 전환을 스스로 하지 않습니다)
   ('ebook-salon', '[원장·디자이너용] 검색이, 예약이 되는 미용실 블로그 (2027 실전판 · 55쪽)', '전자책 · 미용실', 'digital', 18900, false, 4,
    '[{"id":"full","label":"본문 PDF 55쪽 + 실전자료 21종","price":18900}]'::jsonb),
   ('ebook-blogger', '[개인 블로그·N잡용] 블로그 실전 마스터 2027 (52쪽)', '전자책 · 블로그', 'digital', 18900, false, 5,
@@ -58,11 +58,14 @@ on conflict (id) do update
       price = excluded.price, customs = excluded.customs, sort_order = excluded.sort_order,
       options = excluded.options, updated_at = now();
 
--- ── 1-b. 얼리버드 종료 후 서버 가격 전환 (24시간 뒤 한 번 실행) ──────────────
+-- ── 1-b. 가격 단계 전환 (해당 단계가 끝나는 시점에 한 번씩 실행) ──────────────
+-- 1차(36시간) → 2차:  set price = 29900,  options ... 'price', 29900
+-- 2차(84시간) → 상시:  set price = 39900,  options ... 'price', 39900
+-- 아래는 예시(29,900원으로 올릴 때). 39,900원도 같은 방식으로 숫자만 바꿔서 실행합니다.
 -- update public.products
---    set price = 122900,
+--    set price = 29900,
 --        options = jsonb_build_array(jsonb_build_object(
---          'id', options->0->>'id', 'label', options->0->>'label', 'price', 122900)),
+--          'id', options->0->>'id', 'label', options->0->>'label', 'price', 29900)),
 --        updated_at = now()
 --  where id in ('ebook-salon','ebook-blogger');
 
