@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="2026-12-08-preview-7">
+<meta name="version" content="2026-12-08-preview-8">
 <title>헤엄 오픈마켓 · 비회원 주문</title>
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="미용실 티테이블·원형 테이블 매트·살롱 운영 풀 키트·2027 전자책 2종. 회원가입 없이 계좌이체로 주문하는 헤엄 오픈마켓.">
+<meta name="description" content="2027 전자책 2종 — 원장·디자이너용 미용실 블로그(55쪽) · 개인 블로그·N잡용 블로그 실전 마스터(52쪽). 회원가입 없이 계좌이체로 주문하는 헤엄 오픈마켓.">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="헤엄 오픈마켓 · 비회원 주문">
-<meta property="og:description" content="미용실 티테이블·원형 테이블 매트·살롱 운영 풀 키트·2027 전자책 2종. 회원가입 없이 계좌이체로 주문합니다.">
+<meta property="og:description" content="2027 전자책 2종 — 원장·디자이너용 미용실 블로그(55쪽) · 개인 블로그·N잡용 블로그 실전 마스터(52쪽). 회원가입 없이 계좌이체로 주문합니다.">
 <meta property="og:image" content="https://djaeogus321-del.github.io/heyum-blog-releases/open-mall-preview/og.png">
 <meta property="og:url" content="https://djaeogus321-del.github.io/heyum-blog-releases/open-mall-preview/">
 <meta name="twitter:card" content="summary_large_image">
@@ -477,7 +477,6 @@ s{text-decoration-thickness:1px}
 
 <header class="nav">
   <nav class="nav-links" aria-label="주요 메뉴">
-    <a href="#products">상품</a>
     <a href="#ebooks">전자책</a>
     <a href="#payinfo">입금 안내</a>
     <a href="#howto">주문 방법</a>
@@ -504,8 +503,8 @@ s{text-decoration-thickness:1px}
 
   <section class="hero">
     <p class="kicker">비회원 주문 · 계좌이체</p>
-    <h1 class="hero-title">미용실에 필요한 것을<br>회원가입 없이.</h1>
-    <p class="hero-sub">티테이블 · 원형 테이블 매트 · 살롱 운영 풀 키트 · 2027 전자책 2종</p>
+    <h1 class="hero-title">2027 전자책 2종을<br>회원가입 없이.</h1>
+    <p class="hero-sub">원장·디자이너용 미용실 블로그 · 개인 블로그·N잡용 블로그 실전 마스터 — 55쪽 / 52쪽, 지금 얼리버드 18,900원</p>
     <div class="chips">
       <span class="chip">비회원 주문</span>
       <span class="chip">계좌이체 전용</span>
@@ -515,7 +514,7 @@ s{text-decoration-thickness:1px}
 
   <hr class="rule">
 
-  <section class="facts" aria-label="배송 기준">
+  <section class="facts" aria-label="배송 기준" data-when="physical">
     <div class="wrap">
       <ul>
         <li>실물 상품 배송비는 금액과 무관하게 <b>3,500원</b></li>
@@ -525,16 +524,26 @@ s{text-decoration-thickness:1px}
     </div>
   </section>
 
+  <section class="facts" aria-label="전자책 전달 기준" data-when="digital" hidden>
+    <div class="wrap">
+      <ul>
+        <li>전자책은 <b>배송비 0원</b> · 금액은 부가세 포함</li>
+        <li>입금 확인 후 <b>입력하신 이메일</b>로 PDF와 부속 자료를 보내드립니다</li>
+        <li>얼리버드는 <b>24시간</b> · 이후 정가 <b>25,900원</b>으로 바뀝니다</li>
+      </ul>
+    </div>
+  </section>
+
   <div class="section-head" id="products">
     <h2>오늘의 상품</h2>
-    <p>3종</p>
+    <p id="goodsCount">3종</p>
   </div>
 
   <section class="grid wrap" id="productList" aria-label="상품 목록"></section>
 
   <div class="section-head" id="ebooks">
     <h2>2027 전자책 · 얼리버드</h2>
-    <p>2종 · 24시간 18,900원</p>
+    <p>2종 · 24시간 얼리버드 18,900원</p>
   </div>
 
   <section class="grid wrap" id="ebookList" aria-label="전자책 목록"></section>
@@ -554,7 +563,7 @@ s{text-decoration-thickness:1px}
         <div>
           <h2>입금 마감</h2>
           <ul class="lines">
-            <li><b>오후 2시 30분까지 입금 확인된 주문은 당일 출고</b>돼요.</li>
+            <li><b>오후 2시 30분까지 입금 확인된 주문은 당일 발송</b>돼요.</li>
             <li>주문 당일 밤 12시까지 입금이 없으면 <b>주문이 자동으로 취소</b>됩니다. 주문 후 바로 입금 부탁드려요.</li>
             <li>증빙은 현금영수증 또는 세금계산서로 발행합니다.</li>
           </ul>
@@ -575,7 +584,7 @@ s{text-decoration-thickness:1px}
       <li><span class="num">03</span><p>주문 완료 화면의 <b>계좌번호·입금액</b>을 복사해 이체해 주세요. 입금자명은 주문서에 적은 이름과 같아야 합니다.</p></li>
       <li><span class="num">04</span><p>입금이 확인되면 순차 발송됩니다. <b>주문번호와 연락처</b>로 언제든 조회할 수 있어요.</p></li>
     </ol>
-    <p class="howto-note">주문서 작성 → 계좌이체 → 입금 확인 → 출고 순으로 진행됩니다. <b>입금자명과 주문자명을 동일하게</b> 적어 주시면 확인이 빠릅니다. 주문 당일 밤 12시까지 입금이 없으면 자동으로 취소됩니다.</p>
+    <p class="howto-note">주문서 작성 → 계좌이체 → 입금 확인 → 발송 순으로 진행됩니다. <b>입금자명과 주문자명을 동일하게</b> 적어 주시면 확인이 빠릅니다. 주문 당일 밤 12시까지 입금이 없으면 자동으로 취소됩니다.</p>
   </section>
 
   <footer class="foot">
@@ -583,7 +592,6 @@ s{text-decoration-thickness:1px}
       <div class="foot-cols">
         <div class="foot-col">
           <p class="t">Shop</p>
-          <a href="#products">상품 전체</a>
           <a href="#ebooks">2027 전자책</a>
           <a href="#payinfo">입금 안내</a>
           <a href="#howto">주문 방법</a>
@@ -595,8 +603,8 @@ s{text-decoration-thickness:1px}
         </div>
         <div class="foot-col">
           <p class="t">Info</p>
-          <span class="l">실물 배송비 3,500원</span>
-          <span class="l">제주도 +3,000원 (총 6,500원)</span>
+          <span class="l" data-when="physical">실물 배송비 3,500원</span>
+          <span class="l" data-when="physical">제주도 +3,000원 (총 6,500원)</span>
           <span class="l">전자책은 배송비 0원</span>
           <span class="l">부가세 포함</span>
         </div>
@@ -615,7 +623,7 @@ s{text-decoration-thickness:1px}
       <div class="termsblock">
         <details>
           <summary>이용약관</summary>
-          <p><b>초안 · 운영자 확인 후 확정합니다.</b><br>본 몰은 계좌이체 주문만 받습니다. 주문 완료 후 안내된 계좌로 입금해 주시면 입금 확인 후 순차 출고됩니다. 주문 당일 밤 12시까지 입금이 없으면 주문이 자동 취소됩니다.</p>
+          <p><b>초안 · 운영자 확인 후 확정합니다.</b><br>본 몰은 계좌이체 주문만 받습니다. 주문 완료 후 안내된 계좌로 입금해 주시면 입금 확인 후 순차 발송됩니다. 주문 당일 밤 12시까지 입금이 없으면 주문이 자동 취소됩니다.</p>
         </details>
         <details>
           <summary>개인정보처리방침</summary>
@@ -821,7 +829,7 @@ s{text-decoration-thickness:1px}
   <div class="donewrap">
     <p class="kicker">주문 접수 완료</p>
     <h1 class="done-title">주문이 접수됐어요</h1>
-    <p class="done-sub">아래 계좌로 입금해 주시면 확인 후 순차 출고됩니다.</p>
+    <p class="done-sub">아래 계좌로 입금해 주시면 확인 후 순차 발송됩니다.</p>
 
     <div class="ordno">
       <span class="k">주문번호</span>
@@ -856,7 +864,7 @@ s{text-decoration-thickness:1px}
 
     <div class="guide">
       <h4>입금 전 확인해 주세요</h4>
-      <p>· <b>오후 2시 30분까지 입금 확인된 주문은 당일 출고</b>돼요.</p>
+      <p>· <b>오후 2시 30분까지 입금 확인된 주문은 당일 발송</b>돼요.</p>
       <p>· 주문 당일 밤 12시까지 입금이 없으면 주문이 자동 취소됩니다.</p>
       <p>· 입금자명과 주문자명이 다르면 <span class="red">확인이 늦어질 수 있습니다.</span></p>
       <p>· 주문번호를 꼭 보관해 주세요. 상단 <b>주문조회</b>에서 주문번호와 연락처로 다시 확인할 수 있습니다.</p>
@@ -881,7 +889,7 @@ s{text-decoration-thickness:1px}
       </span>
       <span class="cb-go">주문하기 →</span>
     </button>
-    <p class="cb-hint" id="barHint">실물 상품 배송비 3,500원</p>
+    <p class="cb-hint" id="barHint">전자책 · 배송비 0원</p>
   </div>
 </div>
 
@@ -974,10 +982,14 @@ const CONFIG = {
 /* ---------------- 상품 (여기만 고치면 상품이 바뀝니다) ----------------
    price: 판매가(부가세 포함) · option.price 가 있으면 그쪽이 우선
    customs: 개인통관고유부호·해외배송 동의 필요
+   hidden: true 이면 목록·상세·장바구니·주문서 어디에도 나오지 않습니다.
+           데이터는 그대로 남아 있으니 false로 바꾸면 다시 보입니다.
+           2026-12-08 지시로 실물·기존 키트 3종을 가리고 전자책 2종만 노출 중입니다.
 --------------------------------------------------------------------- */
 const PRODUCTS = [
   {
     id: 'table',
+    hidden: true,          // 실물 — 지금은 가림
     category: '미용실 가구',
     name: '8차 공구로 검증된 미용실 티테이블',
     intro: '원장님들께 이미 검증된 공구 상품입니다. 배송비는 3,500원입니다.',
@@ -990,6 +1002,7 @@ const PRODUCTS = [
   },
   {
     id: 'mat-round',
+    hidden: true,          // 실물 — 지금은 가림
     category: '테이블 매트',
     name: '방수·방오 원형 테이블 매트',
     intro: '두께 3mm, 최대 80°C까지 견디는 방수·방오 매트입니다. 60cm부터 160cm까지 9가지 사이즈.',
@@ -1013,6 +1026,7 @@ const PRODUCTS = [
   },
   {
     id: 'salon-kit',
+    hidden: true,          // 기존 디지털 키트 — 지금은 가림
     category: '디지털',
     name: '살롱 운영 풀 키트 (디지털 전자책)',
     intro: '통합 PDF + 실전 엑셀 7시트 + CS·노쇼 문구 77종 + 전용 웹 플립북까지 한 번에.',
@@ -1310,11 +1324,12 @@ let lastOrder = null;
 function normalizeCart(list) {
   if (!Array.isArray(list)) return [];
   return list.filter(it => {
-    const p = PRODUCTS.find(x => x.id === it.pid);
+    const p = PRODUCTS.find(x => x.id === it.pid && !x.hidden);
     return p && p.options.some(o => o.id === it.opt) && Number(it.qty) > 0;
   }).map(it => ({ pid: it.pid, opt: it.opt, qty: Math.max(1, Math.min(99, Number(it.qty) || 1)) }));
 }
-const P = (pid) => PRODUCTS.find(p => p.id === pid);
+/* hidden: true 인 상품은 P()에서도 잡히지 않아 상세·장바구니·주문서 어디에도 올라오지 않습니다. */
+const P = (pid) => PRODUCTS.find(p => p.id === pid && !p.hidden);
 const optOf = (pid, oid) => { const p = P(pid); return p && p.options.find(x => x.id === oid); };
 const priceOf = (pid, oid) => {
   const p = P(pid); if (!p) return 0;
@@ -1463,11 +1478,24 @@ function onGridClick(e) {
 }
 
 function renderProducts() {
-  const goods = PRODUCTS.filter(p => p.group !== 'ebook');
-  const books = PRODUCTS.filter(p => p.group === 'ebook');
+  const shown = PRODUCTS.filter(p => !p.hidden);
+  const goods = shown.filter(p => p.group !== 'ebook');
+  const books = shown.filter(p => p.group === 'ebook');
   const g = $('#productList'), b = $('#ebookList');
-  if (g) { g.innerHTML = goods.map(cardHtml).join(''); g.onclick = onGridClick; }
-  if (b) { b.innerHTML = books.map(cardHtml).join(''); b.onclick = onGridClick; }
+  if (g) { g.innerHTML = goods.map(cardHtml).join(''); g.onclick = onGridClick; g.hidden = goods.length === 0; }
+  if (b) { b.innerHTML = books.map(cardHtml).join(''); b.onclick = onGridClick; b.hidden = books.length === 0; }
+
+  /* 보이는 상품이 없는 묶음은 제목줄까지 숨깁니다 (상품을 다시 켜면 같이 돌아옵니다) */
+  const headGoods = $('#products'), headBooks = $('#ebooks');
+  if (headGoods) headGoods.hidden = goods.length === 0;
+  if (headBooks) headBooks.hidden = books.length === 0;
+  const gc = $('#goodsCount'); if (gc) gc.textContent = goods.length + '종';
+
+  /* 실물/디지털 안내 문구도 보이는 상품 종류에 맞춥니다 */
+  const hasPhysical = shown.some(p => p.type === 'physical');
+  const hasDigital = shown.some(p => p.type === 'digital');
+  $$('[data-when="physical"]').forEach(el => { el.hidden = !hasPhysical; });
+  $$('[data-when="digital"]').forEach(el => { el.hidden = !hasDigital; });
 }
 
 /* ---------------- 상세 ---------------- */
@@ -1711,6 +1739,7 @@ function renderCart() {
   } else {
     body.innerHTML = cart.map(it => {
       const p = P(it.pid);
+      if (!p) return '';
       const opt = optOf(it.pid, it.opt);
       return `<div class="crow">
         <div class="cthumb">${thumbHtml(p, it.opt)}</div>
